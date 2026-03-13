@@ -1,14 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { ChevronDown, Waves, Star } from "lucide-react";
+import { ChevronDown, Waves } from "lucide-react";
+import HeroCta from "../Cta/HeroCta";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const sublineRef = useRef<HTMLParagraphElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
 
   return (
     <section
@@ -47,19 +46,6 @@ export default function HeroSection() {
         className="relative z-20 max-w-4xl mx-auto px-6 text-center"
         dir="rtl"
       >
-        {/* Badge */}
-        <div
-          ref={badgeRef}
-          data-gsap="hero-badge"
-          className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full border border-sky-400/30 bg-white/5 backdrop-blur-sm"
-        >
-          <Star className="w-3.5 h-3.5 text-sky-300 fill-sky-300" />
-          <span className="text-sky-200 text-sm font-medium tracking-widest">
-            أطازج المأكولات البحرية
-          </span>
-          <Star className="w-3.5 h-3.5 text-sky-300 fill-sky-300" />
-        </div>
-
         {/* Headline */}
         <h1
           ref={headlineRef}
@@ -67,14 +53,19 @@ export default function HeroSection() {
           className="font-amiri text-white leading-tight mb-6"
           style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}
         >
-          <span className="block drop-shadow-lg">طعام البحر</span>
+          <span
+            className="block drop-shadow-lg"
+            style={{ WebkitTextStroke: "1px #0ea5e9" }}
+          >
+            طعام البحر
+          </span>
           <span
             className="block"
             style={{
               background: "linear-gradient(90deg, #38bdf8, #0ea5e9, #7dd3fc)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
+              WebkitTextStroke: "0.5px #fff", // subtle outline
             }}
           >
             على مائدتك
@@ -85,42 +76,17 @@ export default function HeroSection() {
         <p
           ref={sublineRef}
           data-gsap="hero-subline"
-          className="text-white/70 text-lg md:text-xl leading-loose mb-10 max-w-2xl mx-auto font-cairo font-light"
+          className="text-white/70 text-md md:text-xl leading-loose mb-10 max-w-2xl mx-auto font-cairo font-light"
         >
           نقدم لكم أشهى وأطيب المأكولات البحرية الطازجة، مباشرة من البحر إلى
           مائدتكم، بأسلوب راقٍ وإبداعي لا مثيل له
         </p>
 
         {/* CTA Buttons */}
-        <div
-          ref={ctaRef}
-          data-gsap="hero-cta"
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a
-            href="#menu"
-            className="group relative px-9 py-4 rounded-2xl font-semibold text-white text-base overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-sky-500/40"
-            style={{ background: "linear-gradient(135deg, #0ea5e9, #0284c7)" }}
-          >
-            <span className="relative z-10">اكتشف القائمة</span>
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              style={{
-                background: "linear-gradient(135deg, #38bdf8, #0ea5e9)",
-              }}
-            />
-          </a>
 
-          <a
-            href="#about"
-            className="px-9 py-4 rounded-2xl font-semibold text-white text-base border border-white/25 bg-white/8 backdrop-blur-sm hover:bg-white/15 hover:border-sky-400/50 transition-all duration-300 hover:scale-105 hover:shadow-lg"
-          >
-            من نحن
-          </a>
-        </div>
+        <HeroCta />
 
-        {/* Stats */}
-        <div className="mt-16 flex items-center justify-center gap-10 md:gap-16">
+        <div className="mt-16 mb-6 flex items-center justify-center gap-10 md:gap-16">
           {[
             { number: "+٢٠٠", label: "طبق شهي" },
             { number: "١٠٠٪", label: "طازج يومياً" },
