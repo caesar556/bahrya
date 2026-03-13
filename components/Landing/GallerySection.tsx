@@ -1,51 +1,183 @@
+"use client";
+
+import { useState, useCallback } from "react";
+import Image from "next/image";
+import { ChevronRight, ChevronLeft, Waves } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
+  useCarousel,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import { slides } from "@/constants/constant";
-import Image from "next/image";
+import { cn } from "@/lib/utils";
+
+// ─── Sub-components ───────────────────────────────────────────────────────────
+
+function SectionHeader() {
+  return (
+    <div className="text-center mb-0">
+      <span className="inline-flex items-center gap-2 text-sky-500 font-cairo font-medium text-sm tracking-wider uppercase mb-4">
+        <Waves className="w-4 h-4" />
+        معرض الصور
+      </span>
+      <h2 className="font-amiri text-4xl md:text-5xl text-slate-900 leading-snug">
+        لحظات من
+        <span className="text-sky-500"> بحرية</span>
+      </h2>
+    </div>
+  );
+}
+
+function SlideContent({ subtitle, title, desc }: (typeof slides)[number]) {
+  return (
+    <div className="absolute inset-0 flex items-end pb-16 md:pb-20 px-8 md:px-20" dir="rtl">
+      <div className="max-w-lg">
+        <p className="font-cairo text-xs md:text-sm tracking-[3px] text-sky-300 uppercase mb-3">
+          {subtitle}
+        </p>
+        <h3
+          className="font-amiri text-4xl md:text-6xl font-bold text-white mb-4 leading-tight drop-shadow-md"
+          style={{
+            background: "linear-gradient(90deg, #fff, #7dd3fc)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
+          {title}
+        </h3>
+        <p className="font-cairo text-sm md:text-base text-white/75 leading-relaxed max-w-sm">
+          {desc}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SlideIndicators({
+  total,
+  current,
+}: {
+  total: number;
+  current: number;
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      {Array.from({ length: total }).map((_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "block rounded-full transition-all duration-300",
+            i === current
+              ? "w-6 h-2 bg-sky-400"
+              : "w-2 h-2 bg-white/40"
+          )}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CarouselControls({
+  total,
+  current,
+}: {
+  total: number;
+  current: number;
+}) {
+  const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
+    useCarousel();
+
+  return (
+    <div className="absolute bottom-8 left-8 md:left-12 z-20 flex items-center gap-4">
+      <SlideIndicators total={total} current={current} />
+      <div className="flex gap-2 mr-2">
+        <button
+          onClick={scrollPrev}
+          disabled={!canScrollPrev}
+          className={cn(
+            "w-9 h-9 rounded-full border border-white/30 flex items-center justify-center transition-all duration-200",
+            canScrollPrev
+              ? "bg-white/10 hover:bg-sky-500 hover:border-sky-500 text-white"
+              : "opacity-30 text-white/50 cursor-not-allowed"
+          )}
+          aria-label="السابق"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+        <button
+          onClick={scrollNext}
+          disabled={!canScrollNext}
+          className={cn(
+            "w-9 h-9 rounded-full border border-white/30 flex items-center justify-center transition-all duration-200",
+            canScrollNext
+              ? "bg-white/10 hover:bg-sky-500 hover:border-sky-500 text-white"
+              : "opacity-30 text-white/50 cursor-not-allowed"
+          )}
+          aria-label="التالي"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ─── Main Section ─────────────────────────────────────────────────────────────
 
 export default function GallerySection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [api, setApi] = useState<CarouselApi>();
+
+  const onApiChange = useCallback(
+    (carouselApi: CarouselApi) => {
+      setApi(carouselApi);
+      carouselApi?.on("select", () => {
+        setCurrentIndex(carouselApi.selectedScrollSnap());
+      });
+    },
+    []
+  );
+
   return (
-    <section>
-      <Carousel className="w-full h-full border-6 border-red-700">
-        <CarouselContent dir="rtl" >
-          {slides.map((slide, index) => (
-            <CarouselItem key={index}>
-              <div className="relative w-full h-[650px]">
-                <Image
-                  src={slide.image}
-                  alt="gym"
-                  fill
-                  className="object-cover"
-                />
+    <section id="gallery" dir="rtl" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
+        <SectionHeader />
+      </div>
 
-                <div className="absolute inset-0 bg-black/40" />
+      <div className="mt-12 relative">
+        <Carousel setApi={onApiChange} opts={{ loop: true }}>
+          <CarouselContent>
+            {slides.map((slide, index) => (
+              <CarouselItem key={index}>
+                <div className="relative w-full h-[500px] md:h-[640px] overflow-hidden">
+                  <Image
+                    src={slide.image}
+                    alt={slide.title}
+                    fill
+                    className="object-cover"
+                    priority={index === 0}
+                  />
 
-                <div className="absolute left-20 top-1/2 -translate-y-1/2 text-white max-w-lg">
-                  <p className="tracking-[3px] text-sm text-gray-300">
-                    {slide.subtitle}
-                  </p>
+                  {/* Dark gradient overlay */}
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(2,18,50,0.85) 0%, rgba(3,50,110,0.4) 50%, rgba(0,0,0,0.15) 100%)",
+                    }}
+                  />
 
-                  <h1 className="text-6xl font-bold text-yellow-400 mt-2">
-                    {slide.title}
-                  </h1>
-
-                  <p className="mt-4 text-gray-200 leading-relaxed">
-                    {slide.desc}
-                  </p>
+                  <SlideContent {...slide} />
                 </div>
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
 
-        <CarouselPrevious className="left-6" />
-        <CarouselNext className="right-6" />
-      </Carousel>
+          <CarouselControls total={slides.length} current={currentIndex} />
+        </Carousel>
+      </div>
     </section>
   );
 }
