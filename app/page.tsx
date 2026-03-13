@@ -9,7 +9,6 @@ export default function Home() {
     <main>
       <HeroSection />
       <AboutSection />
-      <BranchesSection />
       <GallerySection />
       <ContactSection />
     </main>
