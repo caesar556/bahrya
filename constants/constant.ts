@@ -57,9 +57,6 @@ export const branches = [
     address: "طريق الملك فهد، برج المملكة",
     hours: "١٢:٠٠ م – ١٢:٠٠ ص",
     phone: "011 234 5678",
-    tag: "الفرع الرئيسي",
-    featured: true,
-    color: "from-sky-500 to-blue-700",
   },
   {
     id: 2,
@@ -69,9 +66,6 @@ export const branches = [
     address: "شارع التحلية، مول الحياة",
     hours: "١٢:٠٠ م – ١:٠٠ ص",
     phone: "012 345 6789",
-    tag: "الأكثر زيارةً",
-    featured: true,
-    color: "from-cyan-500 to-sky-700",
   },
   {
     id: 3,
@@ -81,9 +75,6 @@ export const branches = [
     address: "طريق الأمير محمد بن فهد",
     hours: "١٢:٠٠ م – ١٢:٠٠ ص",
     phone: "013 456 7890",
-    tag: "فرع جديد",
-    featured: true,
-    color: "from-blue-500 to-indigo-700",
   },
   {
     id: 4,
@@ -93,9 +84,6 @@ export const branches = [
     address: "شارع إبراهيم الخليل",
     hours: "١٠:٠٠ ص – ١٢:٠٠ ص",
     phone: "012 567 8901",
-    tag: null,
-    featured: false,
-    color: "from-sky-400 to-blue-600",
   },
   {
     id: 5,
@@ -105,9 +93,6 @@ export const branches = [
     address: "طريق الهجرة، مول الملك",
     hours: "١٢:٠٠ م – ١١:٠٠ م",
     phone: "014 678 9012",
-    tag: null,
-    featured: false,
-    color: "from-sky-400 to-blue-600",
   },
   {
     id: 6,
@@ -117,8 +102,5 @@ export const branches = [
     address: "شارع الأمير تركي، الراكة الشمالية",
     hours: "١٢:٠٠ م – ١٢:٠٠ ص",
     phone: "013 789 0123",
-    tag: null,
-    featured: false,
-    color: "from-sky-400 to-blue-600",
   },
 ];
