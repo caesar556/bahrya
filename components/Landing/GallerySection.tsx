@@ -147,7 +147,7 @@ export default function GallerySection() {
       </div>
 
       <div className="mt-12 relative">
-        <Carousel setApi={onApiChange} opts={{ loop: true }}>
+        <Carousel setApi={onApiChange} opts={{ loop: true, direction: "rtl" }}>
           <CarouselContent>
             {slides.map((slide, index) => (
               <CarouselItem key={index}>
