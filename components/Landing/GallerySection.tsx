@@ -30,7 +30,18 @@ export default function GallerySection() {
           <GallerySectionHeader />
         </div>
         <Carousel setApi={onApiChange} opts={{ loop: true, direction: "rtl" }}>
-          
+          {/* Top wave — blends white section into the dark image */}
+          <div className="absolute top-0 left-0 w-full z-10 overflow-hidden leading-none pointer-events-none">
+            <svg
+              viewBox="0 0 1440 60"
+              preserveAspectRatio="none"
+              className="w-full h-8 md:h-12"
+              fill="white"
+            >
+              <path d="M0,0 C400,55 1040,5 1440,40 L1440,0 Z" />
+            </svg>
+          </div>
+
           <CarouselContent>
             {slides.map((slide, index) => (
               <CarouselItem key={index}>
