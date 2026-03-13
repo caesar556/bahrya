@@ -116,14 +116,28 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@theme inline {
+  --font-cairo: var(--font-cairo);
+  --font-amiri: var(--font-amiri);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-cairo), sans-serif;
   }
   html {
     @apply font-sans;
   }
+}
+
+.font-cairo {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+.font-amiri {
+  font-family: var(--font-amiri), serif;
 }
