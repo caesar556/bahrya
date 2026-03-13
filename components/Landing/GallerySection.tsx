@@ -13,34 +13,46 @@ import {
 import { slides } from "@/constants/constant";
 import { cn } from "@/lib/utils";
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
+// ─── Section Header ───────────────────────────────────────────────────────────
 
 function SectionHeader() {
   return (
-    <div className="text-center mb-0">
-      <span className="inline-flex items-center gap-2 text-sky-500 font-cairo font-medium text-sm tracking-wider uppercase mb-4">
+    <div className="text-center">
+      <span className="inline-flex items-center gap-2 text-sky-500 font-cairo font-medium text-sm tracking-wider mb-4">
         <Waves className="w-4 h-4" />
         معرض الصور
       </span>
       <h2 className="font-amiri text-4xl md:text-5xl text-slate-900 leading-snug">
-        لحظات من
-        <span className="text-sky-500"> بحرية</span>
+        لحظات من <span className="text-sky-500">بحرية</span>
       </h2>
     </div>
   );
 }
 
-function SlideContent({ subtitle, title, desc }: (typeof slides)[number]) {
+// ─── Slide Content ────────────────────────────────────────────────────────────
+
+function SlideContent({
+  subtitle,
+  title,
+  desc,
+}: {
+  subtitle: string;
+  title: string;
+  desc: string;
+}) {
   return (
-    <div className="absolute inset-0 flex items-end pb-16 md:pb-20 px-8 md:px-20" dir="rtl">
+    <div
+      className="absolute inset-0 flex items-end pb-16 md:pb-20 px-8 md:px-20"
+      dir="rtl"
+    >
       <div className="max-w-lg">
-        <p className="font-cairo text-xs md:text-sm tracking-[3px] text-sky-300 uppercase mb-3">
+        <p className="font-cairo text-xs md:text-sm tracking-widest text-sky-300 uppercase mb-3">
           {subtitle}
         </p>
         <h3
-          className="font-amiri text-4xl md:text-6xl font-bold text-white mb-4 leading-tight drop-shadow-md"
+          className="font-amiri text-4xl md:text-6xl font-bold text-white mb-4 leading-tight"
           style={{
-            background: "linear-gradient(90deg, #fff, #7dd3fc)",
+            background: "linear-gradient(90deg, #ffffff, #7dd3fc)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
@@ -55,13 +67,9 @@ function SlideContent({ subtitle, title, desc }: (typeof slides)[number]) {
   );
 }
 
-function SlideIndicators({
-  total,
-  current,
-}: {
-  total: number;
-  current: number;
-}) {
+// ─── Slide Dots ───────────────────────────────────────────────────────────────
+
+function SlideDots({ total, current }: { total: number; current: number }) {
   return (
     <div className="flex items-center gap-2">
       {Array.from({ length: total }).map((_, i) => (
@@ -69,9 +77,7 @@ function SlideIndicators({
           key={i}
           className={cn(
             "block rounded-full transition-all duration-300",
-            i === current
-              ? "w-6 h-2 bg-sky-400"
-              : "w-2 h-2 bg-white/40"
+            i === current ? "w-6 h-2 bg-sky-400" : "w-2 h-2 bg-white/40"
           )}
         />
       ))}
@@ -79,43 +85,41 @@ function SlideIndicators({
   );
 }
 
-function CarouselControls({
-  total,
-  current,
-}: {
-  total: number;
-  current: number;
-}) {
+// ─── Nav Buttons (must be inside <Carousel> to access context) ────────────────
+
+function NavButtons({ total, current }: { total: number; current: number }) {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } =
     useCarousel();
 
   return (
-    <div className="absolute bottom-8 left-8 md:left-12 z-20 flex items-center gap-4">
-      <SlideIndicators total={total} current={current} />
+    <div className="absolute bottom-8 left-8 md:left-14 z-20 flex items-center gap-4">
+      <SlideDots total={total} current={current} />
+
       <div className="flex gap-2 mr-2">
         <button
           onClick={scrollPrev}
           disabled={!canScrollPrev}
+          aria-label="السابق"
           className={cn(
             "w-9 h-9 rounded-full border border-white/30 flex items-center justify-center transition-all duration-200",
             canScrollPrev
               ? "bg-white/10 hover:bg-sky-500 hover:border-sky-500 text-white"
               : "opacity-30 text-white/50 cursor-not-allowed"
           )}
-          aria-label="السابق"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
+
         <button
           onClick={scrollNext}
           disabled={!canScrollNext}
+          aria-label="التالي"
           className={cn(
             "w-9 h-9 rounded-full border border-white/30 flex items-center justify-center transition-all duration-200",
             canScrollNext
               ? "bg-white/10 hover:bg-sky-500 hover:border-sky-500 text-white"
               : "opacity-30 text-white/50 cursor-not-allowed"
           )}
-          aria-label="التالي"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -128,17 +132,13 @@ function CarouselControls({
 
 export default function GallerySection() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [api, setApi] = useState<CarouselApi>();
 
-  const onApiChange = useCallback(
-    (carouselApi: CarouselApi) => {
-      setApi(carouselApi);
-      carouselApi?.on("select", () => {
-        setCurrentIndex(carouselApi.selectedScrollSnap());
-      });
-    },
-    []
-  );
+  const onApiChange = useCallback((api: CarouselApi) => {
+    if (!api) return;
+    api.on("select", () => {
+      setCurrentIndex(api.selectedScrollSnap());
+    });
+  }, []);
 
   return (
     <section id="gallery" dir="rtl" className="py-20 bg-white">
@@ -146,8 +146,11 @@ export default function GallerySection() {
         <SectionHeader />
       </div>
 
-      <div className="mt-12 relative">
-        <Carousel setApi={onApiChange} opts={{ loop: true, direction: "rtl" }}>
+      <div className="mt-12">
+        <Carousel
+          setApi={onApiChange}
+          opts={{ loop: true, direction: "rtl" }}
+        >
           <CarouselContent>
             {slides.map((slide, index) => (
               <CarouselItem key={index}>
@@ -160,12 +163,11 @@ export default function GallerySection() {
                     priority={index === 0}
                   />
 
-                  {/* Dark gradient overlay */}
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(2,18,50,0.85) 0%, rgba(3,50,110,0.4) 50%, rgba(0,0,0,0.15) 100%)",
+                        "linear-gradient(to top, rgba(2,18,50,0.88) 0%, rgba(3,50,110,0.45) 55%, rgba(0,0,0,0.1) 100%)",
                     }}
                   />
 
@@ -175,7 +177,7 @@ export default function GallerySection() {
             ))}
           </CarouselContent>
 
-          <CarouselControls total={slides.length} current={currentIndex} />
+          <NavButtons total={slides.length} current={currentIndex} />
         </Carousel>
       </div>
     </section>
