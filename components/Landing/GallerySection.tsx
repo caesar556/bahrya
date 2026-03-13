@@ -24,16 +24,13 @@ export default function GallerySection() {
   }, []);
 
   return (
-    <section id="gallery" dir="rtl" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <GallerySectionHeader />
-      </div>
-
+    <section id="gallery" dir="rtl" className="bg-white">
       <div className="mt-12">
-        <Carousel
-          setApi={onApiChange}
-          opts={{ loop: true, direction: "rtl" }}
-        >
+        <div className="mb-8">
+          <GallerySectionHeader />
+        </div>
+        <Carousel setApi={onApiChange} opts={{ loop: true, direction: "rtl" }}>
+          
           <CarouselContent>
             {slides.map((slide, index) => (
               <CarouselItem key={index}>
@@ -43,6 +40,16 @@ export default function GallerySection() {
           </CarouselContent>
 
           <GalleryNavButtons total={slides.length} current={currentIndex} />
+          <div className="absolute bottom-0 left-0 w-full  overflow-hidden leading-none">
+            <svg
+              viewBox="0 0 1440 80"
+              preserveAspectRatio="none"
+              className="w-full h-14 md:h-18"
+              fill="white"
+            >
+              <path d="M0,80 C360,0 1080,80 1440,20 L1440,80 Z" />
+            </svg>
+          </div>
         </Carousel>
       </div>
     </section>

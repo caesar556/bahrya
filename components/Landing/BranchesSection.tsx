@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { Building2 } from "lucide-react";
-import BranchesCard from "../common/BranchesCard";
 
 const stats = [
   {
@@ -81,7 +80,6 @@ export default function BranchesSection() {
             <div className="h-px w-16 bg-gradient-to-l from-transparent to-sky-400" />
           </div>
         </div>
-        <BranchesCard />
       </div>
     </section>
   );
