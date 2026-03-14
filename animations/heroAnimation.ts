@@ -1,60 +1,112 @@
 import gsap from "gsap";
+import { SplitText } from "gsap/all";
 
-interface HeroAnimationRefs {
-  section: React.RefObject<HTMLElement | null>;
-  headline: React.RefObject<HTMLHeadingElement | null>;
-  subline: React.RefObject<HTMLParagraphElement | null>;
-}
+gsap.registerPlugin(SplitText);
 
-export function runHeroAnimation({ section, headline, subline }: HeroAnimationRefs): gsap.core.Timeline {
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+type HeroAnimationProps = {
+  imageRef: React.RefObject<HTMLDivElement | null>;
+  headlineRef: React.RefObject<HTMLHeadingElement | null>;
+  headlineSplitRef: React.RefObject<HTMLSpanElement | null>;
+  sublineRef: React.RefObject<HTMLParagraphElement | null>;
+  statsRef: React.MutableRefObject<(HTMLDivElement | null)[]>;
+  indicatorRef: React.RefObject<HTMLDivElement | null>;
+};
 
-  const statsEls = section.current
-    ? section.current.querySelectorAll("[data-gsap='hero-stat']")
-    : [];
+export const heroAnimation = ({
+  imageRef,
+  headlineRef,
+  headlineSplitRef,
+  sublineRef,
+  statsRef,
+  indicatorRef,
+}: HeroAnimationProps) => {
+  if (
+    !headlineSplitRef.current ||
+    !sublineRef.current ||
+    !headlineRef.current ||
+    !imageRef.current
+  )
+    return;
 
-  const scrollEl = section.current
-    ? section.current.querySelector("[data-gsap='hero-scroll']")
-    : null;
-
-  gsap.set([headline.current, subline.current, ...Array.from(statsEls), scrollEl], {
-    autoAlpha: 0,
-    y: 40,
+  // split headline
+  const splitHeadline = new SplitText(headlineSplitRef.current, {
+    type: "words",
   });
 
-  tl.to(headline.current, {
-    autoAlpha: 1,
-    y: 0,
-    duration: 1,
+  // split subline
+  const splitSubline = new SplitText(sublineRef.current, {
+    type: "words",
+  });
+
+  const tl = gsap.timeline({
+    defaults: {
+      ease: "power3.out",
+    },
+  });
+
+  tl.from(imageRef.current, {
+    scale: 1.4,
+    duration: 1.8,
+    ease: "power2.out",
   })
-    .to(
-      subline.current,
+
+    .from(
+      headlineRef.current,
       {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.8,
+        y: 120,
+        opacity: 0,
+        duration: 0.9,
       },
-      "-=0.5"
+      "-=1.2",
     )
-    .to(
-      Array.from(statsEls),
+
+    .from(
+      splitHeadline.words,
       {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.6,
+        yPercent: -120,
+        opacity: 0,
+        stagger: 0.06,
+        duration: 0.9,
+        ease: "power4.inOut",
+      },
+      "-=0.6",
+    )
+
+    .from(
+      splitSubline.words,
+      {
+        yPercent: 80,
+        opacity: 0,
+        stagger: 0.09,
+        duration: 0.7,
+        ease: "power2.inOut",
+      },
+      "-=0.5",
+    )
+
+    .from(
+      statsRef.current,
+      {
+        y: 20,
+        opacity: 0,
         stagger: 0.15,
+        duration: 0.6,
       },
-      "-=0.4"
+      "-=0.4",
     )
-    .to(
-      scrollEl,
+
+    .from(
+      indicatorRef.current,
       {
-        autoAlpha: 1,
-        y: 0,
+        opacity: 0,
+        y: 10,
         duration: 0.5,
       },
-      "-=0.2"
+      "-=0.2",
     );
 
-  return tl;
-}
+  return () => {
+    splitHeadline.revert();
+    splitSubline.revert();
+  };
+};

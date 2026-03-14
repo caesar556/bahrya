@@ -52,6 +52,12 @@ export const aboutStats = [
   { number: "+100K", label: "عميل سنوياً" },
 ];
 
+export const heroStats = [
+  { number: "+٢٠٠", label: "طبق شهي" },
+  { number: "١٠٠٪", label: "طازج يومياً" },
+  { number: "+٥٠٠٠", label: "عميل سعيد" },
+];
+
 export const featuredSeafood = [
   { name: "تونة طازجة", type: "Tuna" },
   { name: "سلمون", type: "Salmon" },
@@ -136,7 +142,6 @@ export const socialLinks = [
   { icon: Facebook, href: "#", name: "Facebook" },
   { icon: MessageCircle, href: "#", name: "WhatsApp" },
 ];
-
 
 export const branchStats = [
   {

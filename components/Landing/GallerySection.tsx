@@ -17,7 +17,7 @@ import Autoplay from "embla-carousel-autoplay";
 export default function GallerySection() {
   const plugin = useRef(
     Autoplay({
-      delay: 2000,
+      delay: 6000,
       stopOnInteraction: false,
     }),
   );

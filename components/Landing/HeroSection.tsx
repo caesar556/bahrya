@@ -4,20 +4,31 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { ChevronDown, Waves } from "lucide-react";
 import HeroCta from "../Cta/HeroCta";
-import { runHeroAnimation } from "@/animations/heroAnimation";
+import { heroStats } from "@/constants/constant";
+import { heroAnimation } from "@/animations/heroAnimation";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const sublineRef = useRef<HTMLParagraphElement>(null);
+  const headlineSplitRef = useRef<HTMLSpanElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement[]>([]);
+  const indicatorRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    runHeroAnimation({
-      section: sectionRef,
-      headline: headlineRef,
-      subline: sublineRef,
-    });
-  }, { scope: sectionRef });
+  useGSAP(
+    () => {
+      heroAnimation({
+        headlineSplitRef,
+        imageRef,
+        headlineRef,
+        sublineRef,
+        statsRef,
+        indicatorRef,
+      });
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
@@ -34,6 +45,7 @@ export default function HeroSection() {
           backgroundPosition: "center",
           filter: "brightness(0.55) contrast(1.1) saturate(1.1)",
         }}
+        ref={imageRef}
       />
 
       {/* Gradient Overlay */}
@@ -58,7 +70,6 @@ export default function HeroSection() {
       >
         {/* Headline */}
         <h1
-          ref={headlineRef}
           data-gsap="hero-headline"
           className="font-amiri text-white leading-tight mb-6"
           style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}
@@ -66,6 +77,7 @@ export default function HeroSection() {
           <span
             className="block drop-shadow-lg"
             style={{ WebkitTextStroke: "1px #0ea5e9" }}
+            ref={headlineSplitRef}
           >
             طعام البحر
           </span>
@@ -77,6 +89,7 @@ export default function HeroSection() {
               WebkitTextFillColor: "transparent",
               WebkitTextStroke: "0.5px #fff",
             }}
+            ref={headlineRef}
           >
             على مائدتك
           </span>
@@ -96,12 +109,15 @@ export default function HeroSection() {
         <HeroCta />
 
         <div className="mt-16 mb-6 flex items-center justify-center gap-10 md:gap-16">
-          {[
-            { number: "+٢٠٠", label: "طبق شهي" },
-            { number: "١٠٠٪", label: "طازج يومياً" },
-            { number: "+٥٠٠٠", label: "عميل سعيد" },
-          ].map((stat, i) => (
-            <div key={i} data-gsap="hero-stat" className="text-center">
+          {heroStats.map((stat, i) => (
+            <div
+              key={i}
+              ref={(el) => {
+                if (el) statsRef.current[i] = el;
+              }}
+              data-gsap="hero-stat"
+              className="text-center"
+            >
               <div className="text-2xl md:text-3xl font-bold text-sky-300 font-amiri drop-shadow-md">
                 {stat.number}
               </div>
@@ -115,6 +131,7 @@ export default function HeroSection() {
 
       {/* Scroll Indicator */}
       <div
+        ref={indicatorRef}
         data-gsap="hero-scroll"
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
       >
