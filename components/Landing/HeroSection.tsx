@@ -1,13 +1,23 @@
 "use client";
 
 import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import { ChevronDown, Waves } from "lucide-react";
 import HeroCta from "../Cta/HeroCta";
+import { runHeroAnimation } from "@/animations/heroAnimation";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const sublineRef = useRef<HTMLParagraphElement>(null);
+
+  useGSAP(() => {
+    runHeroAnimation({
+      section: sectionRef,
+      headline: headlineRef,
+      subline: sublineRef,
+    });
+  }, { scope: sectionRef });
 
   return (
     <section
@@ -65,7 +75,7 @@ export default function HeroSection() {
               background: "linear-gradient(90deg, #38bdf8, #0ea5e9, #7dd3fc)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-              WebkitTextStroke: "0.5px #fff", // subtle outline
+              WebkitTextStroke: "0.5px #fff",
             }}
           >
             على مائدتك
@@ -83,7 +93,6 @@ export default function HeroSection() {
         </p>
 
         {/* CTA Buttons */}
-
         <HeroCta />
 
         <div className="mt-16 mb-6 flex items-center justify-center gap-10 md:gap-16">
