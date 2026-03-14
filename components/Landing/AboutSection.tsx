@@ -6,7 +6,8 @@ import { Waves } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 
-import { aboutValues, aboutStats } from "@/constants/constant";
+import { aboutValues } from "@/constants/constant";
+import AboutStats from "../common/AboutStats";
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,7 +16,6 @@ export default function AboutSection() {
     <section id="about" ref={sectionRef} dir="rtl" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Image */}
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-xl">
               <Image
@@ -46,7 +46,6 @@ export default function AboutSection() {
             </Card>
           </div>
 
-          {/* Content */}
           <div>
             <span className="inline-block text-sky-600 font-medium text-sm mb-4 font-cairo">
               من نحن
@@ -72,7 +71,6 @@ export default function AboutSection() {
               السعودية، مع التزام دائم بالجودة والاستدامة.
             </p>
 
-            {/* Values */}
             <div className="grid sm:grid-cols-2 gap-4">
               {aboutValues.map((value, i) => {
                 const Icon = value.icon;
@@ -102,7 +100,6 @@ export default function AboutSection() {
               })}
             </div>
 
-            {/* Buttons */}
             <div className="flex gap-4 mt-10">
               <a
                 href="#gallery"
@@ -121,25 +118,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-24">
-          {aboutStats.map((stat, i) => (
-            <Card
-              key={i}
-              className="text-center border hover:border-sky-200 hover:shadow-md transition"
-            >
-              <CardContent className="p-6">
-                <div className="text-3xl font-bold text-sky-500 font-amiri mb-1">
-                  {stat.number}
-                </div>
-
-                <div className="text-sm text-muted-foreground font-cairo">
-                  {stat.label}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <AboutStats />
       </div>
     </section>
   );

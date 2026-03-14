@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Amiri } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/layout/NavBar";
+import Footer from "@/components/layout/Footer";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -16,7 +17,7 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "بحرية | Bahrya",
+  title: "Bahrya",
   description: "أفضل المأكولات البحرية الطازجة",
 };
 
@@ -32,6 +33,7 @@ export default function RootLayout({
       >
         <NavBar />
         {children}
+        <Footer />
       </body>
     </html>
   );

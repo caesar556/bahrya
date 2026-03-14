@@ -1,4 +1,17 @@
-import { Leaf, ChefHat, Award, Clock } from "lucide-react";
+import {
+  Leaf,
+  ChefHat,
+  Award,
+  Clock,
+  Instagram,
+  Facebook,
+  Phone,
+  Globe,
+  Mail,
+  Linkedin,
+  MessageCircle,
+  MapPin,
+} from "lucide-react";
 
 export const navLinks = [
   { id: 1, label: "الرئيسية", href: "/" },
@@ -48,63 +61,6 @@ export const featuredSeafood = [
   { name: "سلطعون", type: "Crab" },
 ];
 
-export const branches = [
-  {
-    id: 1,
-    city: "الرياض",
-    region: "المنطقة الوسطى",
-    district: "حي العليا",
-    address: "طريق الملك فهد، برج المملكة",
-    hours: "١٢:٠٠ م – ١٢:٠٠ ص",
-    phone: "011 234 5678",
-  },
-  {
-    id: 2,
-    city: "جدة",
-    region: "المنطقة الغربية",
-    district: "حي الحمراء",
-    address: "شارع التحلية، مول الحياة",
-    hours: "١٢:٠٠ م – ١:٠٠ ص",
-    phone: "012 345 6789",
-  },
-  {
-    id: 3,
-    city: "الدمام",
-    region: "المنطقة الشرقية",
-    district: "حي الفيصلية",
-    address: "طريق الأمير محمد بن فهد",
-    hours: "١٢:٠٠ م – ١٢:٠٠ ص",
-    phone: "013 456 7890",
-  },
-  {
-    id: 4,
-    city: "مكة المكرمة",
-    region: "المنطقة الغربية",
-    district: "حي العزيزية",
-    address: "شارع إبراهيم الخليل",
-    hours: "١٠:٠٠ ص – ١٢:٠٠ ص",
-    phone: "012 567 8901",
-  },
-  {
-    id: 5,
-    city: "المدينة المنورة",
-    region: "المنطقة الغربية",
-    district: "حي الملك فيصل",
-    address: "طريق الهجرة، مول الملك",
-    hours: "١٢:٠٠ م – ١١:٠٠ م",
-    phone: "014 678 9012",
-  },
-  {
-    id: 6,
-    city: "الخبر",
-    region: "المنطقة الشرقية",
-    district: "حي الراكة",
-    address: "شارع الأمير تركي، الراكة الشمالية",
-    hours: "١٢:٠٠ م – ١٢:٠٠ ص",
-    phone: "013 789 0123",
-  },
-];
-
 export const slides = [
   {
     image: "/branches-bg.jpg",
@@ -123,5 +79,84 @@ export const slides = [
     subtitle: "نكهة البحر",
     title: "جمبري وكابوريا",
     desc: "تجربة بحرية مميزة مع أطباق الجمبري والكابوريا المطهية على أصولها.",
+  },
+];
+
+export const company = {
+  name: "بحرية للمأكولات البحرية",
+  description:
+    "أكثر من 45 عاماً من الخبرة في تقديم أفضل وأطازج المأكولات البحرية.",
+};
+
+export const cities = [
+  "الرياض",
+  "جدة",
+  "المدينة المنورة",
+  "مكة المكرمة",
+  "الدمام",
+  "الخبر",
+  "الطائف",
+  "تبوك",
+];
+
+export const contact = {
+  phone: "+201099002416",
+};
+
+export const contactItems = [
+  {
+    icon: Phone,
+    label: "الهاتف",
+    value: "+20 109 900 2416",
+    href: "tel:+201099002416",
+  },
+  {
+    icon: Globe,
+    label: "الموقع الإلكتروني",
+    value: "www.bahrya.com",
+    href: "https://www.bahrya.com",
+  },
+  {
+    icon: Mail,
+    label: "البريد الإلكتروني",
+    value: "info@bahrya.com",
+    href: "mailto:info@bahrya.com",
+  },
+  {
+    icon: MapPin,
+    label: "الموقع",
+    value: "المملكة العربية السعودية",
+    href: null,
+  },
+];
+
+export const socialLinks = [
+  { icon: Linkedin, href: "#", name: "LinkedIn" },
+  { icon: Instagram, href: "#", name: "Instagram" },
+  { icon: Facebook, href: "#", name: "Facebook" },
+  { icon: MessageCircle, href: "#", name: "WhatsApp" },
+];
+
+
+export const branchStats = [
+  {
+    number: "18+",
+    label: "فرع",
+    sub: "في أنحاء المملكة",
+  },
+  {
+    number: "45+",
+    label: "عام خبرة",
+    sub: "في عالم البحريات",
+  },
+  {
+    number: "1M+",
+    label: "عميل سعيد",
+    sub: "خدمناهم",
+  },
+  {
+    number: "24/7",
+    label: "خدمة",
+    sub: "في بعض الفروع",
   },
 ];

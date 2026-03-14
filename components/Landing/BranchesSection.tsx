@@ -3,29 +3,6 @@
 import { useRef } from "react";
 import { Building2 } from "lucide-react";
 
-const stats = [
-  {
-    number: "18+",
-    label: "فرع",
-    sub: "في أنحاء المملكة",
-  },
-  {
-    number: "45+",
-    label: "عام خبرة",
-    sub: "في عالم البحريات",
-  },
-  {
-    number: "1M+",
-    label: "عميل سعيد",
-    sub: "خدمناهم",
-  },
-  {
-    number: "24/7",
-    label: "خدمة",
-    sub: "في بعض الفروع",
-  },
-];
-
 export default function BranchesSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -73,12 +50,6 @@ export default function BranchesSection() {
           <p className="text-slate-500 text-base md:text-lg font-cairo font-light max-w-xl mx-auto leading-relaxed">
             أكثر من ١٨ فرع منتشرة في أرجاء المملكة لنكون قريبين منك في كل وقت
           </p>
-
-          <div className="flex items-center justify-center gap-3 mt-6">
-            <div className="h-px w-16 bg-gradient-to-r from-transparent to-sky-400" />
-            <div className="w-2 h-2 rounded-full bg-sky-500" />
-            <div className="h-px w-16 bg-gradient-to-l from-transparent to-sky-400" />
-          </div>
         </div>
       </div>
     </section>
