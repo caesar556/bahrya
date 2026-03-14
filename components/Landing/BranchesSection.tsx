@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { Building2 } from "lucide-react";
-import BranchStatsGrid from "./BranchStatsGrid";
+import BranchStatsGrid from "../common/BranchStatsGrid";
 
 export default function BranchesSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -15,7 +15,6 @@ export default function BranchesSection() {
       dir="rtl"
       className="relative overflow-hidden py-24 md:py-28"
     >
-      {/* watermark */}
       <div
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0"
@@ -24,7 +23,7 @@ export default function BranchesSection() {
           className="font-amiri text-sky-900/[0.04] whitespace-nowrap"
           style={{ fontSize: "clamp(10rem, 25vw, 22rem)" }}
         >
-          فروعنا
+          بحرية
         </span>
       </div>
 
@@ -53,7 +52,6 @@ export default function BranchesSection() {
           </p>
         </div>
 
-        {/* stats grid */}
         <BranchStatsGrid />
       </div>
     </section>

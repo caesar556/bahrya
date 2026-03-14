@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -12,8 +12,16 @@ import { slides } from "@/constants/constant";
 import GallerySectionHeader from "./gallery/GallerySectionHeader";
 import GallerySlide from "./gallery/GallerySlide";
 import GalleryNavButtons from "./gallery/GalleryNavButtons";
+import Autoplay from "embla-carousel-autoplay";
 
 export default function GallerySection() {
+  const plugin = useRef(
+    Autoplay({
+      delay: 2000,
+      stopOnInteraction: false,
+    }),
+  );
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const onApiChange = useCallback((api: CarouselApi) => {
@@ -29,7 +37,11 @@ export default function GallerySection() {
         <div className="mb-8">
           <GallerySectionHeader />
         </div>
-        <Carousel setApi={onApiChange} opts={{ loop: true, direction: "rtl" }}>
+        <Carousel
+          setApi={onApiChange}
+          plugins={[plugin.current]}
+          opts={{ loop: true, direction: "rtl" }}
+        >
           <div className="absolute top-0 left-0  w-full z-10 overflow-hidden leading-none pointer-events-none">
             <svg
               viewBox="0 0 1430 80"

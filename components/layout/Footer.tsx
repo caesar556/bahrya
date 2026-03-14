@@ -13,7 +13,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer dir="rtl" className="relative overflow-hidden bg-slate-50 border-t border-sky-100">
+    <footer
+      dir="rtl"
+      className="relative overflow-hidden bg-slate-50 border-t border-sky-100"
+    >
       {/* subtle top accent line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
 
@@ -22,7 +25,6 @@ export default function Footer() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-10">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-
           {/* ── Brand ── */}
           <div>
             <h2 className="font-amiri text-2xl font-bold text-slate-800 mb-1">
@@ -138,16 +140,10 @@ export default function Footer() {
         <div className="mt-14 h-px bg-gradient-to-r from-transparent via-sky-200 to-transparent" />
 
         {/* ── Bottom bar ── */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="mt-6 flex items-center justify-center">
           <p className="font-cairo text-xs text-slate-400">
             © {year} {company.name}. جميع الحقوق محفوظة.
           </p>
-          <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-            <p className="font-cairo text-xs text-slate-400">
-              مأكولات بحرية طازجة يومياً
-            </p>
-          </div>
         </div>
       </div>
     </footer>
