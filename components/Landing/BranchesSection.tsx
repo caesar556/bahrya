@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Building2 } from "lucide-react";
+import BranchStatsGrid from "./BranchStatsGrid";
 
 export default function BranchesSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -51,6 +52,9 @@ export default function BranchesSection() {
             أكثر من ١٨ فرع منتشرة في أرجاء المملكة لنكون قريبين منك في كل وقت
           </p>
         </div>
+
+        {/* stats grid */}
+        <BranchStatsGrid />
       </div>
     </section>
   );
