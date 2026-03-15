@@ -18,7 +18,7 @@ export const branchesAnimation = ({
     });
 
     const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
+      defaults: { ease: "power3.inOut" },
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top 70%",
