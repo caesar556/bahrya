@@ -26,7 +26,7 @@ export const branchesAnimation = ({
   });
 
   tl.from(headerRef.current, {
-    y: 50,
+    x: 120,
     opacity: 0,
     duration: 0.7,
   }).from(
@@ -36,7 +36,7 @@ export const branchesAnimation = ({
       opacity: 0,
       stagger: 0.05,
       duration: 0.8,
-      ease: "power2.out",
+      ease: "power2.inOut",
     },
     "-=0.4",
   );
@@ -50,11 +50,11 @@ export const branchesAnimation = ({
 
   if (stats.length > 0) {
     statsTween = gsap.from(stats, {
-      y: 40,
+      y: 50,
       opacity: 0,
-      scale: 0.96,
-      stagger: 0.12,
-      duration: 0.6,
+      scale: 0.92,
+      stagger: 0.45,
+      duration: 0.5,
       ease: "power2.out",
       immediateRender: false,
       scrollTrigger: {
