@@ -8,13 +8,17 @@ export const branchesAnimation = ({
   sectionRef,
   headerRef,
   titleRef,
+  statsContainerRef,
 }: BranchesAnimationProps) => {
   if (!sectionRef.current || !titleRef.current) return;
 
   const splitTitle = new SplitText(titleRef.current, {
     type: "words",
   });
-  const stats = gsap.utils.toArray<HTMLDivElement>(".stats-card");
+  const stats = gsap.utils.toArray<HTMLDivElement>(
+    ".stats-card",
+    statsContainerRef.current ?? sectionRef.current,
+  );
   const tl = gsap.timeline({
     defaults: { ease: "power3.out" },
     scrollTrigger: {

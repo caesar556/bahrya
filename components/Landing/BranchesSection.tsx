@@ -11,12 +11,14 @@ export default function BranchesSection() {
   const headerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const sublineRef = useRef<HTMLParagraphElement>(null);
+  const statsContainerRef = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
       return branchesAnimation({
         sectionRef,
         headerRef,
         titleRef,
+        statsContainerRef,
       });
     },
     { scope: sectionRef },
@@ -74,7 +76,7 @@ export default function BranchesSection() {
           </p>
         </div>
 
-        <div>
+        <div ref={statsContainerRef}>
           <BranchStatsGrid />
         </div>
       </div>
