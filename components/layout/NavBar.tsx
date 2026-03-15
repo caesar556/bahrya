@@ -40,7 +40,7 @@ export default function NavBar() {
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <Image
-            src="/logo-white.svg"
+            src={isScrolled ? "/logo-dark.svg" : "/logo-white.svg"}
             alt="شعار بحرية"
             width={60}
             height={60}
