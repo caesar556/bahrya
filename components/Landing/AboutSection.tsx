@@ -8,18 +8,48 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import { aboutValues } from "@/constants/constant";
 import AboutStats from "../common/AboutStats";
+import { aboutAnimation } from "@/animations/aboutAnimation";
+import { useGSAP } from "@gsap/react";
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
+
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  const badgeRef = useRef<HTMLSpanElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+
+  const sublineFirstRef = useRef<HTMLParagraphElement>(null);
+  const sublineSecondRef = useRef<HTMLParagraphElement>(null);
+
+  const valuesRef = useRef<HTMLElement[]>([]);
+  const buttonsRef = useRef<HTMLDivElement>(null);
+
+  console.log("valuesRef",valuesRef)
+
+  useGSAP(() => {
+    aboutAnimation({
+      sectionRef,
+      imageRef,
+      badgeRef,
+      headlineRef,
+      sublineFirstRef,
+      sublineSecondRef,
+      valuesRef,
+      buttonsRef,
+    });
+  });
 
   return (
     <section id="about" ref={sectionRef} dir="rtl" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* IMAGE */}
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-xl">
               <Image
                 src="/about-bg.jpg"
+                ref={imageRef}
                 alt="مطعم بحرية"
                 width={700}
                 height={520}
@@ -46,12 +76,19 @@ export default function AboutSection() {
             </Card>
           </div>
 
+          {/* CONTENT */}
           <div>
-            <span className="inline-block text-sky-600 font-medium text-sm mb-4 font-cairo">
+            <span
+              ref={badgeRef}
+              className="inline-block text-sky-600 font-medium text-sm mb-4 font-cairo"
+            >
               من نحن
             </span>
 
-            <h2 className="font-amiri text-4xl md:text-5xl text-slate-900 mb-6 leading-snug">
+            <h2
+              ref={headlineRef}
+              className="font-amiri text-4xl md:text-5xl text-slate-900 mb-6 leading-snug"
+            >
               قصة بحرية
               <br />
               <span className="text-slate-400 text-2xl">
@@ -59,18 +96,25 @@ export default function AboutSection() {
               </span>
             </h2>
 
-            <p className="text-slate-500 leading-relaxed mb-4 font-cairo">
+            <p
+              ref={sublineFirstRef}
+              className="text-slate-500 leading-relaxed mb-4 font-cairo"
+            >
               بدأت قصة بحرية مع عائلة الردادي في أواخر السبعينات، حين كانوا
               يصطادون الأسماك بأنفسهم ويقدمون صيدهم اليومي الطازج. ومن هذا
               الارتباط العميق بالبحر نشأت قيم الجودة والصدق التي تميز بحرية.
             </p>
 
-            <p className="text-slate-400 leading-relaxed mb-10 font-cairo">
+            <p
+              ref={sublineSecondRef}
+              className="text-slate-400 leading-relaxed mb-10 font-cairo"
+            >
               واليوم، وبعد أكثر من 45 عاماً، أصبحت بحرية سلسلة مطاعم رائدة في
               المأكولات البحرية تضم أكثر من 18 فرعاً في أنحاء المملكة العربية
               السعودية، مع التزام دائم بالجودة والاستدامة.
             </p>
 
+            {/* VALUES */}
             <div className="grid sm:grid-cols-2 gap-4">
               {aboutValues.map((value, i) => {
                 const Icon = value.icon;
@@ -78,6 +122,9 @@ export default function AboutSection() {
                 return (
                   <Card
                     key={i}
+                    ref={(el) => {
+                      if (el) valuesRef.current[i] = el;
+                    }}
                     className="group border hover:border-sky-200 hover:shadow-md transition"
                   >
                     <CardContent className="flex gap-4 p-5">
@@ -100,7 +147,8 @@ export default function AboutSection() {
               })}
             </div>
 
-            <div className="flex gap-4 mt-10">
+            {/* BUTTONS */}
+            <div ref={buttonsRef} className="flex gap-4 mt-10">
               <a
                 href="#gallery"
                 className="bg-sky-500 hover:bg-sky-600 text-white px-7 py-3 rounded-xl text-sm font-semibold transition"
