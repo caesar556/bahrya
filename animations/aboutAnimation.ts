@@ -100,7 +100,7 @@ export const aboutAnimation = ({
     )
 
     .from(
-      valuesRef.current,
+      valuesRef.current.filter(Boolean),
       {
         y: 30,
         opacity: 0,

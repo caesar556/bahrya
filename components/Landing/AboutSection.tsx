@@ -25,10 +25,8 @@ export default function AboutSection() {
   const valuesRef = useRef<HTMLElement[]>([]);
   const buttonsRef = useRef<HTMLDivElement>(null);
 
-  console.log("valuesRef",valuesRef)
-
   useGSAP(() => {
-    aboutAnimation({
+    const cleanup = aboutAnimation({
       sectionRef,
       imageRef,
       badgeRef,
@@ -38,6 +36,7 @@ export default function AboutSection() {
       valuesRef,
       buttonsRef,
     });
+    return cleanup;
   });
 
   return (
@@ -120,29 +119,30 @@ export default function AboutSection() {
                 const Icon = value.icon;
 
                 return (
-                  <Card
+                  <div
                     key={i}
                     ref={(el) => {
                       if (el) valuesRef.current[i] = el;
                     }}
-                    className="group border hover:border-sky-200 hover:shadow-md transition"
                   >
-                    <CardContent className="flex gap-4 p-5">
-                      <div className="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center group-hover:bg-sky-500 transition">
-                        <Icon className="w-5 h-5 text-sky-500 group-hover:text-white transition" />
-                      </div>
+                    <Card className="group border hover:border-sky-200 hover:shadow-md transition h-full">
+                      <CardContent className="flex gap-4 p-5">
+                        <div className="w-10 h-10 rounded-lg bg-sky-100 flex items-center justify-center group-hover:bg-sky-500 transition">
+                          <Icon className="w-5 h-5 text-sky-500 group-hover:text-white transition" />
+                        </div>
 
-                      <div>
-                        <h3 className="font-semibold text-slate-800 text-sm mb-1 font-cairo">
-                          {value.title}
-                        </h3>
+                        <div>
+                          <h3 className="font-semibold text-slate-800 text-sm mb-1 font-cairo">
+                            {value.title}
+                          </h3>
 
-                        <p className="text-xs text-muted-foreground font-cairo leading-relaxed">
-                          {value.desc}
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                          <p className="text-xs text-muted-foreground font-cairo leading-relaxed">
+                            {value.desc}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
                 );
               })}
             </div>
