@@ -58,11 +58,11 @@ export const aboutAnimation = ({
     .from(
       badgeRef.current,
       {
-        y: 20,
+        y: 80,
         opacity: 0,
         duration: 0.5,
       },
-      "-=0.8",
+      "-=0.7",
     )
 
     .from(
@@ -81,7 +81,7 @@ export const aboutAnimation = ({
         yPercent: 80,
         opacity: 0,
         stagger: 0.05,
-        duration: 0.6,
+        duration: 0.8,
         ease: "power2.inOut",
       },
       "-=0.4",
@@ -93,7 +93,7 @@ export const aboutAnimation = ({
         yPercent: 80,
         opacity: 0,
         stagger: 0.05,
-        duration: 0.6,
+        duration: 0.8,
         ease: "power2.inOut",
       },
       "-=0.4",

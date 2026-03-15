@@ -47,7 +47,7 @@ export default function AboutSection() {
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-xl">
               <Image
-                src="/about-bg.jpg"
+                src="/gallery1.jpg"
                 ref={imageRef}
                 alt="مطعم بحرية"
                 width={700}

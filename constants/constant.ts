@@ -69,7 +69,7 @@ export const featuredSeafood = [
 
 export const slides = [
   {
-    image: "/branches-bg.jpg",
+    image: "/gallery1.jpg",
     subtitle: "مطعم البحر الطازج",
     title: "أفضل المأكولات البحرية",
     desc: "استمتع بأشهى أطباق الأسماك والجمبري الطازج المحضر يومياً بأفضل المكونات.",
