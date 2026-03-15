@@ -1,12 +1,11 @@
 "use client";
 
 import { branchStats } from "@/constants/constant";
-import { StatsAnimationRef } from "@/types/branches";
 import { MapPin, Star, Users, Clock } from "lucide-react";
 
 const icons = [MapPin, Star, Users, Clock];
 
-export default function BranchStatsGrid({ statsRef }: StatsAnimationRef) {
+export default function BranchStatsGrid() {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-4">
       {branchStats.map((stat, i) => {
@@ -14,10 +13,7 @@ export default function BranchStatsGrid({ statsRef }: StatsAnimationRef) {
         return (
           <div
             key={i}
-            ref={(el) => {
-              statsRef.current[i] = el;
-            }}
-            className="group relative overflow-hidden rounded-2xl border border-sky-100 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-lg hover:border-sky-200 transition-all duration-300 p-6 text-center"
+            className="stats-card group relative overflow-hidden rounded-2xl border border-sky-100 bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-lg hover:border-sky-200 transition-all duration-300 p-6 text-center"
           >
             {/* glow blob */}
             <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-sky-400/10 blur-2xl group-hover:bg-sky-400/20 transition-all duration-500" />

@@ -8,14 +8,13 @@ export const branchesAnimation = ({
   sectionRef,
   headerRef,
   titleRef,
-  statsRef,
 }: BranchesAnimationProps) => {
   if (!sectionRef.current || !titleRef.current) return;
 
   const splitTitle = new SplitText(titleRef.current, {
     type: "words",
   });
-
+  const stats = gsap.utils.toArray<HTMLDivElement>(".stats-card");
   const tl = gsap.timeline({
     defaults: { ease: "power3.out" },
     scrollTrigger: {
@@ -40,11 +39,11 @@ export const branchesAnimation = ({
         duration: 0.8,
         ease: "power2.out",
       },
-      "-=0.4"
+      "-=0.4",
     )
 
     .from(
-      statsRef.current,
+      stats,
       {
         y: 40,
         opacity: 0,
@@ -53,7 +52,7 @@ export const branchesAnimation = ({
         duration: 0.6,
         ease: "power2.out",
       },
-      "-=0.4"
+      "-=0.4",
     );
 
   return () => {
