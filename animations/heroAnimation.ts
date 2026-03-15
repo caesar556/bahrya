@@ -10,7 +10,6 @@ export const heroAnimation = ({
   headlineSplitRef,
   sublineRef,
   statsRef,
-  ctaRef,
   indicatorRef,
 }: HeroAnimationProps) => {
   if (
@@ -28,6 +27,9 @@ export const heroAnimation = ({
   const splitSubline = new SplitText(sublineRef.current, {
     type: "words",
   });
+
+  const cta = gsap.utils.toArray<HTMLDivElement>(".hero-cta");
+
 
   const tl = gsap.timeline({
     defaults: {
@@ -63,7 +65,7 @@ export const heroAnimation = ({
       "-=0.6",
     )
     .from(
-      ctaRef.current,
+      cta,
       {
         opacity: 0,
         ease: "power2.inOut",

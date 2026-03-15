@@ -1,11 +1,9 @@
-import { CtaAnimationProps } from "@/types/hero";
 
-export default function HeroCta({ ctaRef }: CtaAnimationProps) {
+export default function HeroCta() {
   return (
     <div
-      ref={ctaRef}
       data-gsap="hero-cta"
-      className="flex flex-col sm:flex-row items-center justify-center gap-4"
+      className="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4"
     >
       <a
         href="#menu"

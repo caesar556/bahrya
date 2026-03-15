@@ -15,7 +15,6 @@ export default function HeroSection() {
   const imageRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement[]>([]);
   const indicatorRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -25,7 +24,6 @@ export default function HeroSection() {
         headlineRef,
         sublineRef,
         statsRef,
-        ctaRef,
         indicatorRef,
       });
     },
@@ -101,7 +99,7 @@ export default function HeroSection() {
           مائدتكم، بأسلوب راقٍ وإبداعي لا مثيل له
         </p>
 
-        <HeroCta ctaRef={ctaRef} />
+        <HeroCta  />
 
         <div className="mt-16 mb-6 flex items-center justify-center gap-10 md:gap-16">
           {heroStats.map((stat, i) => (
