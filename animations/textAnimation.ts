@@ -50,9 +50,8 @@ export function animateText({
     triggers.push(tween.scrollTrigger!);
   }
 
-  // Split text animation
   if (splitRef?.current) {
-    const split = new SplitText(splitRef.current, { type: "words,chars" });
+    const split = new SplitText(splitRef.current, { type: "words" });
     splitInstances.push(split);
 
     const tween = gsap.from(split.words, {
@@ -70,7 +69,6 @@ export function animateText({
     triggers.push(tween.scrollTrigger!);
   }
 
-  // Clean up function
   return () => {
     splitInstances.forEach((s) => s.revert());
     triggers.forEach((t) => t.kill());
