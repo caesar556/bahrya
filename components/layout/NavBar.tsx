@@ -5,15 +5,33 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { navLinks } from "@/constants/constant";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import MobileNav from "./MobileNav";
 import Image from "next/image";
+import { navbarAnimation } from "@/animations/NavbarAnimation";
 
 export default function NavBar() {
   const pathname = usePathname();
 
+  const headerRef = useRef<HTMLHeadElement>(null);
+  const navContainerRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const navLinksRef = useRef<HTMLUListElement>(null);
+  const mobileBtnRef = useRef<HTMLButtonElement>(null);
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const cleanup = navbarAnimation({
+      header: headerRef.current,
+      logo: logoRef.current,
+      links: navLinksRef.current,
+      mobileBtn: mobileBtnRef.current,
+    });
+
+    return cleanup;
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,6 +48,7 @@ export default function NavBar() {
 
   return (
     <header
+      ref={headerRef}
       className={clsx(
         "fixed top-0 w-full z-50 transition-all duration-500",
         isScrolled
@@ -37,26 +56,21 @@ export default function NavBar() {
           : "bg-transparent py-5",
       )}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
+      <div
+        ref={navContainerRef}
+        className="max-w-7xl mx-auto px-6 flex items-center justify-between"
+      >
+        <Link ref={logoRef} href="/" className="flex items-center gap-2 group">
           <Image
             src={isScrolled ? "/logo-dark.svg" : "/logo-white.svg"}
             alt="شعار بحرية"
             width={60}
             height={60}
           />
-          <span
-            className={clsx(
-              "text-xl font-bold tracking-wide font-amiri transition-colors duration-300",
-              isScrolled ? "text-sky-700" : "text-white",
-            )}
-          >
-            بحرية
-          </span>
         </Link>
 
         <nav className="hidden md:block">
-          <ul className="flex items-center gap-8">
+          <ul ref={navLinksRef} className="flex items-center gap-8">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
 
@@ -91,9 +105,10 @@ export default function NavBar() {
         </nav>
 
         <button
+          ref={mobileBtnRef}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className={clsx(
-            "md:hidden w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-300",
+            "md:hidden w-10 h-10 flex items-center justify-center rounded-xl transition duration-300",
             isScrolled
               ? "border border-sky-200 bg-white text-slate-700"
               : "border border-white/30 bg-white/10 backdrop-blur-sm text-white",
