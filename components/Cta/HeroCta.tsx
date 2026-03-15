@@ -1,7 +1,6 @@
-import { useRef } from "react";
+import { CtaAnimationProps } from "@/types/hero";
 
-export default function HeroCta() {
-  const ctaRef = useRef<HTMLDivElement>(null);
+export default function HeroCta({ ctaRef }: CtaAnimationProps) {
   return (
     <div
       ref={ctaRef}

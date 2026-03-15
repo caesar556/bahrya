@@ -1,16 +1,8 @@
+import { HeroAnimationProps } from "@/types/hero";
 import gsap from "gsap";
 import { SplitText } from "gsap/all";
 
 gsap.registerPlugin(SplitText);
-
-type HeroAnimationProps = {
-  imageRef: React.RefObject<HTMLDivElement | null>;
-  headlineRef: React.RefObject<HTMLHeadingElement | null>;
-  headlineSplitRef: React.RefObject<HTMLSpanElement | null>;
-  sublineRef: React.RefObject<HTMLParagraphElement | null>;
-  statsRef: React.MutableRefObject<(HTMLDivElement | null)[]>;
-  indicatorRef: React.RefObject<HTMLDivElement | null>;
-};
 
 export const heroAnimation = ({
   imageRef,
@@ -18,6 +10,7 @@ export const heroAnimation = ({
   headlineSplitRef,
   sublineRef,
   statsRef,
+  ctaRef,
   indicatorRef,
 }: HeroAnimationProps) => {
   if (
@@ -28,12 +21,10 @@ export const heroAnimation = ({
   )
     return;
 
-  // split headline
   const splitHeadline = new SplitText(headlineSplitRef.current, {
     type: "words",
   });
 
-  // split subline
   const splitSubline = new SplitText(sublineRef.current, {
     type: "words",
   });
@@ -70,6 +61,15 @@ export const heroAnimation = ({
         ease: "power4.inOut",
       },
       "-=0.6",
+    )
+    .from(
+      ctaRef.current,
+      {
+        opacity: 0,
+        ease: "power2.inOut",
+        duration: 0.6,
+      },
+      "-=0.5",
     )
 
     .from(

@@ -9,6 +9,7 @@ import { useEffect, useState, useRef } from "react";
 import MobileNav from "./MobileNav";
 import Image from "next/image";
 import { navbarAnimation } from "@/animations/NavbarAnimation";
+import { useGSAP } from "@gsap/react";
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -22,7 +23,7 @@ export default function NavBar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
+  useGSAP(() => {
     const cleanup = navbarAnimation({
       header: headerRef.current,
       logo: logoRef.current,

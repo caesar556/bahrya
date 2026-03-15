@@ -15,6 +15,7 @@ export default function HeroSection() {
   const imageRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement[]>([]);
   const indicatorRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -24,6 +25,7 @@ export default function HeroSection() {
         headlineRef,
         sublineRef,
         statsRef,
+        ctaRef,
         indicatorRef,
       });
     },
@@ -36,7 +38,6 @@ export default function HeroSection() {
       data-gsap="hero-section"
       className="relative min-h-screen w-full overflow-hidden flex items-center justify-center"
     >
-      {/* Background Image */}
       <div
         className="absolute inset-0 z-0"
         style={{
@@ -48,7 +49,6 @@ export default function HeroSection() {
         ref={imageRef}
       />
 
-      {/* Gradient Overlay */}
       <div
         className="absolute inset-0 z-10"
         style={{
@@ -57,18 +57,15 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Floating Blur Shapes */}
       <div className="absolute inset-0 z-10 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-sky-400/10 blur-3xl" />
         <div className="absolute bottom-1/3 right-1/4 w-72 h-72 rounded-full bg-blue-300/10 blur-3xl" />
       </div>
 
-      {/* Main Content */}
       <div
         className="relative z-20 max-w-4xl mx-auto px-6 text-center"
         dir="rtl"
       >
-        {/* Headline */}
         <h1
           data-gsap="hero-headline"
           className="font-amiri text-white leading-tight mb-6"
@@ -95,7 +92,6 @@ export default function HeroSection() {
           </span>
         </h1>
 
-        {/* Subline */}
         <p
           ref={sublineRef}
           data-gsap="hero-subline"
@@ -105,8 +101,7 @@ export default function HeroSection() {
           مائدتكم، بأسلوب راقٍ وإبداعي لا مثيل له
         </p>
 
-        {/* CTA Buttons */}
-        <HeroCta />
+        <HeroCta ctaRef={ctaRef} />
 
         <div className="mt-16 mb-6 flex items-center justify-center gap-10 md:gap-16">
           {heroStats.map((stat, i) => (
@@ -129,7 +124,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
       <div
         ref={indicatorRef}
         data-gsap="hero-scroll"
@@ -141,7 +135,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Wave SVG */}
       <div className="absolute bottom-0 left-0 w-full z-20 overflow-hidden leading-none">
         <svg
           viewBox="0 0 1440 80"

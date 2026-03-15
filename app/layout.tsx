@@ -19,6 +19,9 @@ const amiri = Amiri({
 export const metadata: Metadata = {
   title: "Bahrya",
   description: "أفضل المأكولات البحرية الطازجة",
+  icons: {
+    icon: "/logo-white.svg"
+  }
 };
 
 export default function RootLayout({

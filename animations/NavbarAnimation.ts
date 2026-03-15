@@ -12,7 +12,7 @@ export const navbarAnimation = ({
   const ctx = gsap.context(() => {
     const tl = gsap.timeline({
       defaults: {
-        ease: "power3.out",
+        ease: "power3.inOut",
       },
     });
 
@@ -27,10 +27,11 @@ export const navbarAnimation = ({
         logo,
         {
           scale: 0.8,
+          y: 120,
           opacity: 0,
           duration: 0.5,
         },
-        "-=0.8",
+        "+=0.8",
       );
     }
 
@@ -40,10 +41,10 @@ export const navbarAnimation = ({
         {
           x: -120,
           opacity: 0,
-          stagger: 0.1,
+          stagger: 0.2,
           duration: 0.4,
         },
-        "-=0.6",
+        "+=0.6",
       );
     }
 
