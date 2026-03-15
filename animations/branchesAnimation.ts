@@ -15,10 +15,7 @@ export const branchesAnimation = ({
   const splitTitle = new SplitText(titleRef.current, {
     type: "words",
   });
-  const stats = gsap.utils.toArray<HTMLDivElement>(
-    ".stats-card",
-    statsContainerRef.current ?? sectionRef.current,
-  );
+
   const tl = gsap.timeline({
     defaults: { ease: "power3.out" },
     scrollTrigger: {
@@ -32,35 +29,45 @@ export const branchesAnimation = ({
     y: 50,
     opacity: 0,
     duration: 0.7,
-  })
+  }).from(
+    splitTitle.words,
+    {
+      yPercent: 80,
+      opacity: 0,
+      stagger: 0.05,
+      duration: 0.8,
+      ease: "power2.out",
+    },
+    "-=0.4",
+  );
 
-    .from(
-      splitTitle.words,
-      {
-        yPercent: 80,
-        opacity: 0,
-        stagger: 0.05,
-        duration: 0.8,
-        ease: "power2.out",
-      },
-      "-=0.4",
-    )
+  const container = statsContainerRef.current ?? sectionRef.current;
+  const stats = Array.from(
+    container.querySelectorAll<HTMLDivElement>(".stats-card"),
+  );
 
-    .from(
-      stats,
-      {
-        y: 40,
-        opacity: 0,
-        scale: 0.96,
-        stagger: 0.12,
-        duration: 0.6,
-        ease: "power2.out",
+  let statsTween: gsap.core.Tween | null = null;
+
+  if (stats.length > 0) {
+    statsTween = gsap.from(stats, {
+      y: 40,
+      opacity: 0,
+      scale: 0.96,
+      stagger: 0.12,
+      duration: 0.6,
+      ease: "power2.out",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: container,
+        start: "top 85%",
+        once: true,
       },
-      "-=0.4",
-    );
+    });
+  }
 
   return () => {
     splitTitle.revert();
-    tl.scrollTrigger?.kill();
+    tl.kill();
+    statsTween?.kill();
   };
 };
