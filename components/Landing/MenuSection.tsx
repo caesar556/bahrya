@@ -8,7 +8,7 @@ import { menuAnimation } from "@/animations/menuAnimation";
 import MenuHero from "./menu/MenuHero";
 import MenuCinematicFrame from "./menu/MenuCinematicFrame";
 import MenuTicker from "./menu/MenuTicker";
-import MenuCta from "./menu/MenuCta";
+import MenuCta from "../Cta/MenuCta";
 
 export default function MenuSection() {
   const sectionRef = useRef<HTMLElement>(null);

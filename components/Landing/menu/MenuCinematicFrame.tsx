@@ -1,11 +1,7 @@
 "use client";
 import Image from "next/image";
 import { menuPillars } from "@/constants/constant";
-
-interface MenuCinematicFrameProps {
-  frameRef: React.RefObject<HTMLDivElement | null>;
-  pillarsRef: React.RefObject<HTMLDivElement | null>;
-}
+import { MenuCinematicFrameProps } from "@/types/menu";
 
 export default function MenuCinematicFrame({
   frameRef,
@@ -21,7 +17,6 @@ export default function MenuCinematicFrame({
         marginLeft: "calc(-50vw + 50%)",
       }}
     >
-      {/* background image */}
       <Image
         src="/about-bg.jpg"
         alt="مأكولات بحرية"
@@ -30,13 +25,10 @@ export default function MenuCinematicFrame({
         className="object-cover object-center scale-[1.08]"
       />
 
-      {/* cinematic darkness */}
       <div className="absolute inset-0 bg-black/55" />
 
-      {/* light reflection (sea feel) */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_40%,rgba(255,255,255,0.08),transparent_60%)]" />
 
-      {/* grain texture */}
       <div
         className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
         style={{
@@ -45,7 +37,6 @@ export default function MenuCinematicFrame({
         }}
       />
 
-      {/* huge background word */}
       <div
         aria-hidden
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none"
@@ -58,7 +49,6 @@ export default function MenuCinematicFrame({
         </span>
       </div>
 
-      {/* top brand */}
       <div
         className="absolute top-12 right-10 md:right-14 text-white/80 font-cairo tracking-[0.2em] text-xs"
         dir="rtl"
@@ -66,7 +56,6 @@ export default function MenuCinematicFrame({
         مطعم بحرية
       </div>
 
-      {/* vertical editorial decoration */}
       <div
         className="absolute left-14 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-4"
         aria-hidden
@@ -80,7 +69,6 @@ export default function MenuCinematicFrame({
         <span className="w-px h-24 bg-white/20" />
       </div>
 
-      {/* floating pillars panel */}
       <div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 w-full px-6"
         dir="rtl"

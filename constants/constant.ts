@@ -6,7 +6,6 @@ import {
   Instagram,
   Facebook,
   Phone,
-  Globe,
   Mail,
   Linkedin,
   MessageCircle,
@@ -53,9 +52,10 @@ export const aboutStats = [
 ];
 
 export const heroStats = [
-  { number: "+٢٠٠", label: "طبق شهي" },
+  { number: "+٤٥", label: "سنة خبرة" },
+
   { number: "١٠٠٪", label: "طازج يومياً" },
-  { number: "+٥٠٠٠", label: "عميل سعيد" },
+  { number: "+٣٠٠", label: " موظف محترف" },
 ];
 
 export const featuredSeafood = [
@@ -158,25 +158,11 @@ export const menuPillars = [
 
 export const menuScrollWords = [
   "هامور",
-  "·",
   "لوبستر",
-  "·",
   "جمبري",
-  "·",
   "سلمون",
-  "·",
   "كابوريا",
-  "·",
   "تونة",
-  "·",
-  "روبيان",
-  "·",
-  "زبيدي",
-  "·",
-  "كنعد",
-  "·",
-  "قبقب",
-  "·",
 ];
 
 export const branchStats = [

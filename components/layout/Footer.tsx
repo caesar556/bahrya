@@ -3,7 +3,6 @@ import { MapPin, Building2 } from "lucide-react";
 import {
   company,
   socialLinks,
-  contact,
   navLinks,
   contactItems,
   cities,

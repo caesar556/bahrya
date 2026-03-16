@@ -43,7 +43,6 @@ export default function AboutSection() {
     <section id="about" ref={sectionRef} dir="rtl" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* IMAGE */}
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-xl">
               <Image
@@ -75,7 +74,6 @@ export default function AboutSection() {
             </Card>
           </div>
 
-          {/* CONTENT */}
           <div>
             <span
               ref={badgeRef}
@@ -113,7 +111,6 @@ export default function AboutSection() {
               السعودية، مع التزام دائم بالجودة والاستدامة.
             </p>
 
-            {/* VALUES */}
             <div className="grid sm:grid-cols-2 gap-4">
               {aboutValues.map((value, i) => {
                 const Icon = value.icon;
@@ -147,18 +144,17 @@ export default function AboutSection() {
               })}
             </div>
 
-            {/* BUTTONS */}
             <div ref={buttonsRef} className="flex gap-4 mt-10">
               <a
                 href="#gallery"
-                className="bg-sky-500 hover:bg-sky-600 text-white px-7 py-3 rounded-xl text-sm font-semibold transition"
+                className="bg-sky-500 active:bg-sky-600 text-white px-7 py-3 rounded-xl text-sm font-semibold transition duration-300"
               >
                 اكتشف قائمتنا
               </a>
 
               <a
                 href="#contact"
-                className="border border-sky-200 text-sky-600 px-7 py-3 rounded-xl text-sm font-semibold hover:bg-sky-50 transition"
+                className="border border-sky-200 text-sky-600 px-7 py-3 rounded-xl text-sm font-semibold active:bg-sky-50 transition duration-300"
               >
                 تواصل معنا
               </a>

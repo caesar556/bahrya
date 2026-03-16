@@ -18,3 +18,8 @@ export interface GallerySectionAnimationProps {
   sectionRef: RefObject<HTMLElement | null>;
   carouselRef: RefObject<HTMLDivElement | null>;
 }
+
+export type SlideNavProps = {
+  total: number;
+  current: number;
+};

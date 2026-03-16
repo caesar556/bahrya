@@ -42,7 +42,7 @@ export const branchesAnimation = ({
       "-=0.4",
     );
 
-    const container = statsContainerRef.current ?? sectionRef.current;
+    const container = statsContainerRef?.current ?? sectionRef.current;
 
     if (!container) return;
 
