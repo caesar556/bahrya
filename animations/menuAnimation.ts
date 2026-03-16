@@ -76,7 +76,6 @@ export function menuAnimation({
       "-=0.6",
     )
 
-    // Image frame reveal (modern effect)
     .to(
       frameRef.current,
       {
@@ -84,7 +83,7 @@ export function menuAnimation({
         y: 0,
         scale: 1,
         filter: "blur(0px)",
-        duration: 1.6,
+        duration: 1.3,
         ease: "expo.out",
       },
       "+=0.3",
