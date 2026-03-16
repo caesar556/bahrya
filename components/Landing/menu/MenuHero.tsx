@@ -19,7 +19,7 @@ export default function MenuHero({
           className="font-amiri text-[clamp(8rem,22vw,18rem)] leading-none text-sky-50"
           style={{ WebkitTextStroke: "1.5px #bae6fd" }}
         >
-          ٤٥
+          ١٩٧٩
         </span>
       </div>
 
@@ -70,7 +70,7 @@ export default function MenuHero({
           ref={subRef}
           className="font-cairo text-slate-400 text-sm md:text-base leading-loose mt-8 max-w-sm opacity-0"
         >
-          من عمق البحر إلى مائدتك — أجود المأكولات البحرية الطازجة، محضّرة
+          من أعماق البحر إلى مائدتك أجود المأكولات البحرية الطازجة، محضّرة
           بحرفية عالية منذ ١٩٧٩.
         </p>
       </div>

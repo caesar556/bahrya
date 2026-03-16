@@ -1,3 +1,4 @@
+"use client"; 
 import Image from "next/image";
 import { menuPillars } from "@/constants/constant";
 
@@ -25,7 +26,7 @@ export default function MenuCinematicFrame({
         alt="مأكولات بحرية بحرية"
         fill
         className="object-cover object-center"
-        priority
+        loading="lazy"
       />
 
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-slate-900/10" />
@@ -44,12 +45,7 @@ export default function MenuCinematicFrame({
       </div>
 
       <div className="absolute top-8 right-8 md:top-10 md:right-12" dir="rtl">
-        <div className="flex items-center gap-2 bg-white/10 backdrop-blur-xl border border-white/15 rounded-full px-5 py-2.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-          <span className="font-cairo text-white/80 text-xs tracking-wide">
-            طازج يومياً
-          </span>
-        </div>
+        Bilal Hussien 
       </div>
 
       <div

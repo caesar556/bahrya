@@ -28,8 +28,8 @@ export function menuAnimation({
 
   gsap.set(overlineRef.current, { opacity: 0, x: 20 });
   gsap.set(headlineRef.current, { opacity: 0, y: 60 });
-  gsap.set(subRef.current, { opacity: 0, y: 30 });
-  gsap.set(frameRef.current, { opacity: 0, scale: 0.96, y: 40 });
+  gsap.set(subRef.current, { opacity: 0, y: 120 });
+  gsap.set(frameRef.current, { opacity: 0, scale: 1.2, y: 40 });
   gsap.set(pillarsRef.current, { opacity: 0, y: 30 });
   gsap.set(ctaRef.current, { opacity: 0, y: 25 });
 
@@ -41,9 +41,9 @@ export function menuAnimation({
     },
   });
 
-  tl.to(overlineRef.current, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out" })
-    .to(headlineRef.current, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, "-=0.4")
-    .to(subRef.current, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, "-=0.5")
+  tl.to(overlineRef.current, { opacity: 1, x: 0, duration: 0.7, ease: "power3.inOut" })
+    .to(headlineRef.current, { opacity: 1, y: 0, duration: 1.0, ease: "power3.inOut" }, "-=0.4")
+    .to(subRef.current, { opacity: 1, y: 0, duration: 0.7, ease: "power3.inOut" }, "-=0.5")
     .to(
       frameRef.current,
       { opacity: 1, scale: 1, y: 0, duration: 1.3, ease: "expo.out" },
