@@ -49,6 +49,7 @@ export default function Footer() {
               width={80}
               height={80}
               className="opacity-80 hover:opacity-100 transition-opacity duration-300"
+              loading="lazy"
             />
           </Link>
         </div>

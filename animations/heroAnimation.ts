@@ -20,14 +20,6 @@ export const heroAnimation = ({
   )
     return;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  if (prefersReducedMotion) {
-    return;
-  }
-
   const splitHeadline = new SplitText(headlineSplitRef.current, {
     type: "words",
   });
@@ -38,81 +30,81 @@ export const heroAnimation = ({
 
   const cta = gsap.utils.toArray<HTMLDivElement>(".hero-cta");
 
+
   const tl = gsap.timeline({
     defaults: {
-      ease: "power2.out",
-      force3D: true,
+      ease: "power3.out",
     },
   });
 
   tl.from(imageRef.current, {
-    scale: 1.08,
-    duration: 1.2,
+    scale: 1.4,
+    duration: 1.8,
     ease: "power2.out",
   })
 
     .from(
       headlineRef.current,
       {
-        y: 50,
+        y: 120,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.9,
       },
-      "-=0.8",
+      "-=1.2",
     )
 
     .from(
       splitHeadline.words,
       {
-        yPercent: -80,
+        yPercent: -120,
         opacity: 0,
-        stagger: 0.05,
-        duration: 0.7,
-        ease: "power3.out",
+        stagger: 0.06,
+        duration: 0.9,
+        ease: "power4.inOut",
+      },
+      "-=0.6",
+    )
+    .from(
+      cta,
+      {
+        opacity: 0,
+        ease: "power2.inOut",
+        duration: 0.6,
       },
       "-=0.5",
     )
 
     .from(
-      cta,
-      {
-        opacity: 0,
-        duration: 0.5,
-      },
-      "-=0.3",
-    )
-
-    .from(
       splitSubline.words,
       {
-        yPercent: 60,
+        yPercent: 80,
         opacity: 0,
-        stagger: 0.04,
-        duration: 0.6,
-        ease: "power2.out",
+        stagger: 0.09,
+        duration: 0.7,
+        ease: "power2.inOut",
       },
-      "-=0.4",
+      "-=0.5",
     )
 
     .from(
       statsRef.current,
       {
-        y: 16,
+        y: 20,
         opacity: 0,
-        stagger: 0.1,
-        duration: 0.5,
+        stagger: 0.15,
+        duration: 0.6,
       },
-      "-=0.3",
+      "-=0.4",
     )
 
     .from(
       indicatorRef.current,
       {
         opacity: 0,
-        y: 8,
-        duration: 0.4,
+        y: 10,
+        duration: 0.5,
       },
-      "-=0.1",
+      "-=0.2",
     );
 
   return () => {

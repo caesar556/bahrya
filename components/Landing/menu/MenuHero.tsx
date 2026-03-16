@@ -19,7 +19,7 @@ export default function MenuHero({
           height={300}
           width={450}
           className="object-cover opacity-[0.06]"
-          priority
+          loading="lazy"
         />
       </div>
 

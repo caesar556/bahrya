@@ -13,79 +13,66 @@ export function menuAnimation({
   pillarsRef,
   ctaRef,
 }: MenuAnimationProps) {
-  if (!sectionRef.current) return;
+  const section = sectionRef.current;
+  const overline = overlineRef.current;
+  const headline = headlineRef.current;
+  const sub = subRef.current;
+  const frame = frameRef.current;
+  const pillars = pillarsRef.current;
+  const cta = ctaRef.current;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  if (prefersReducedMotion) {
+  if (!section || !overline || !headline || !sub || !frame || !pillars || !cta)
     return;
-  }
 
-  gsap.set(overlineRef.current, { opacity: 0, x: 20 });
-  gsap.set(headlineRef.current, { opacity: 0, y: 40 });
-  gsap.set(subRef.current, { opacity: 0, x: 40 });
-  gsap.set(frameRef.current, {
-    opacity: 0,
-    y: 40,
-    scale: 0.97,
+  gsap.set([overline, headline, sub, frame, pillars, cta], { opacity: 0 });
+
+  gsap.set(overline, {
+    x: 30,
     willChange: "transform, opacity",
+    force3D: true,
   });
-  gsap.set(pillarsRef.current, { opacity: 0, y: 24 });
-  gsap.set(ctaRef.current, { opacity: 0, y: 20 });
+  gsap.set(headline, {
+    y: 80,
+    willChange: "transform, opacity",
+    force3D: true,
+  });
+  gsap.set(sub, { x: 150, willChange: "transform, opacity", force3D: true });
+  gsap.set(frame, {
+    y: 60,
+    scale: 0.92,
+    filter: "blur(8px)",
+    willChange: "transform, opacity, filter",
+    force3D: true,
+  });
+  gsap.set(pillars, { y: 40, willChange: "transform, opacity", force3D: true });
+  gsap.set(cta, { y: 30, willChange: "transform, opacity", force3D: true });
 
   const tl = gsap.timeline({
-    defaults: { ease: "power2.out" },
+    defaults: { ease: "power3.inOut" },
     scrollTrigger: {
-      trigger: sectionRef.current,
+      trigger: section,
       start: "top 72%",
       once: true,
     },
   });
 
-  tl.to(overlineRef.current, { opacity: 1, x: 0, duration: 0.5 })
-
+  tl.to(overline, { opacity: 1, x: 0, duration: 0.7 })
+    .to(headline, { opacity: 1, y: 0, duration: 1.1 }, "-=0.35")
+    .to(sub, { opacity: 1, x: 0, duration: 0.8 }, "-=0.6")
     .to(
-      headlineRef.current,
-      { opacity: 1, y: 0, duration: 0.7 },
-      "-=0.3",
-    )
-
-    .to(
-      subRef.current,
-      { opacity: 1, x: 0, duration: 0.6 },
-      "-=0.4",
-    )
-
-    .to(
-      frameRef.current,
+      frame,
       {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.9,
+        filter: "blur(0px)",
+        duration: 1.3,
         ease: "expo.out",
-        onComplete: () => {
-          if (frameRef.current) {
-            frameRef.current.style.willChange = "auto";
-          }
-        },
       },
       "-=0.3",
     )
-
-    .to(
-      pillarsRef.current,
-      { opacity: 1, y: 0, duration: 0.7 },
-      "-=0.7",
-    )
-
-    .to(
-      ctaRef.current,
-      { opacity: 1, y: 0, duration: 0.6 },
-      "-=0.4",
-    );
+    .to(pillars, { opacity: 1, y: 0, duration: 0.9 }, "-=0.9")
+    .to(cta, { opacity: 1, y: 0, duration: 0.7 }, "-=0.5");
 
   return () => {
     tl.scrollTrigger?.kill();

@@ -125,28 +125,36 @@
   * {
     @apply border-border outline-ring/50;
   }
-  html, body {
+
+  html,
+  body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
     scroll-behavior: smooth;
   }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-cairo), sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeSpeed;
   }
+
   html {
     @apply font-sans;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
     html {
       scroll-behavior: auto;
     }
@@ -169,6 +177,7 @@
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }

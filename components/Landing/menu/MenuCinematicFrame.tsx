@@ -21,8 +21,8 @@ export default function MenuCinematicFrame({
         src="/about-bg.jpg"
         alt="مأكولات بحرية"
         fill
-        priority
         className="object-cover object-center scale-[1.08]"
+        loading="lazy"
       />
 
       <div className="absolute inset-0 bg-black/55" />
