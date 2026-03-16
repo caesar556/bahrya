@@ -1,18 +1,8 @@
+import { MenuAnimationProps } from "@/types/menu";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RefObject } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
-
-interface MenuAnimationProps {
-  sectionRef: RefObject<HTMLElement | null>;
-  overlineRef: RefObject<HTMLSpanElement | null>;
-  headlineRef: RefObject<HTMLDivElement | null>;
-  subRef: RefObject<HTMLParagraphElement | null>;
-  frameRef: RefObject<HTMLDivElement | null>;
-  pillarsRef: RefObject<HTMLDivElement | null>;
-  ctaRef: RefObject<HTMLDivElement | null>;
-}
 
 export function menuAnimation({
   sectionRef,
@@ -26,7 +16,7 @@ export function menuAnimation({
   if (!sectionRef.current) return;
 
   const tl = gsap.timeline({
-    defaults: { ease: "power3.out" },
+    defaults: { ease: "power3.inOut" },
     scrollTrigger: {
       trigger: sectionRef.current,
       start: "top 72%",
@@ -34,10 +24,9 @@ export function menuAnimation({
     },
   });
 
-  // Initial states
   gsap.set(overlineRef.current, { opacity: 0, x: 30 });
   gsap.set(headlineRef.current, { opacity: 0, y: 80 });
-  gsap.set(subRef.current, { opacity: 0, y: 50 });
+  gsap.set(subRef.current, { opacity: 0, x: 150 });
 
   gsap.set(frameRef.current, {
     opacity: 0,
@@ -70,7 +59,7 @@ export function menuAnimation({
       subRef.current,
       {
         opacity: 1,
-        y: 0,
+        x: 0,
         duration: 0.8,
       },
       "-=0.6",
@@ -86,7 +75,7 @@ export function menuAnimation({
         duration: 1.3,
         ease: "expo.out",
       },
-      "+=0.3",
+      "-=0.3",
     )
 
     .to(

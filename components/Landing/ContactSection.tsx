@@ -45,7 +45,7 @@ export default function ContactSection() {
           </div>
 
           <div ref={cardRef}>
-            <Card className="rounded-3xl border-sky-100 shadow-lg hover:shadow-xl transition-shadow duration-300 will-change-[transform,opacity,filter]">
+            <Card className="rounded-3xl border-sky-100 shadow-lg active:shadow-xl transition-shadow duration-300">
               <CardContent className="p-8 space-y-2">
                 {contactItems.map((item) => (
                   <ContactItem key={item.label} {...item} />

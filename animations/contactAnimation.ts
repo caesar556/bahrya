@@ -33,7 +33,6 @@ export function contactAnimation({
     x: 90,
     y: 30,
     scale: 1.2,
-    filter: "blur(10px)",
   });
 
   tl.to(lottieRef.current, {
@@ -53,8 +52,7 @@ export function contactAnimation({
         x: 0,
         y: 0,
         scale: 1,
-        filter: "blur(0px)",
-        duration: 0.8 ,
+        duration: 0.8,
         ease: "expo.out",
       },
       "-=1.1",
