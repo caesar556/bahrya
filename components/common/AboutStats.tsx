@@ -1,9 +1,15 @@
+"use client";
+
+import { forwardRef } from "react";
 import { aboutStats } from "@/constants/constant";
 import { Card, CardContent } from "../ui/card";
 
-export default function AboutStats() {
+const AboutStats = forwardRef<HTMLDivElement>(function AboutStats(_, ref) {
   return (
-    <div className="about-stats grid grid-cols-2 md:grid-cols-4 gap-6 mt-24">
+    <div
+      ref={ref}
+      className="about-stats grid grid-cols-2 md:grid-cols-4 gap-6 mt-24"
+    >
       {aboutStats.map((stat, i) => (
         <Card
           key={i}
@@ -22,4 +28,6 @@ export default function AboutStats() {
       ))}
     </div>
   );
-}
+});
+
+export default AboutStats;

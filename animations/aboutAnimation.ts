@@ -13,6 +13,7 @@ export const aboutAnimation = ({
   sublineSecondRef,
   valuesRef,
   buttonsRef,
+  statsRef,
 }: AboutAnimationProps) => {
   if (
     !sectionRef.current ||
@@ -105,6 +106,17 @@ export const aboutAnimation = ({
         y: 20,
         opacity: 0,
         duration: 0.5,
+      },
+      "-=0.2",
+    )
+
+    .from(
+      statsRef.current ? gsap.utils.toArray(statsRef.current.children) : [],
+      {
+        y: 30,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.6,
       },
       "-=0.2",
     );
