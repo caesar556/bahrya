@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 import Image from "next/image";
 import { menuPillars } from "@/constants/constant";
 
@@ -45,7 +45,7 @@ export default function MenuCinematicFrame({
       </div>
 
       <div className="absolute top-8 right-8 md:top-10 md:right-12" dir="rtl">
-        Bilal Hussien 
+        Bilal Hussien
       </div>
 
       <div

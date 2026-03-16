@@ -1,36 +1,58 @@
+import {
+  GallerySectionAnimationProps,
+  GallerySlideAnimationProps,
+} from "@/types/slider";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RefObject } from "react";
+import { ScrollTrigger, SplitText } from "gsap/all";
 
-gsap.registerPlugin(ScrollTrigger);
-
-interface GallerySlideAnimationProps {
-  subtitleRef: RefObject<HTMLParagraphElement | null>;
-  titleRef: RefObject<HTMLHeadingElement | null>;
-  descRef: RefObject<HTMLParagraphElement | null>;
-}
-
-interface GallerySectionAnimationProps {
-  sectionRef: RefObject<HTMLElement | null>;
-  carouselRef: RefObject<HTMLDivElement | null>;
-}
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export function gallerySlideAnimation({
   subtitleRef,
   titleRef,
   descRef,
 }: GallerySlideAnimationProps) {
-  gsap.set(subtitleRef.current, { opacity: 0, x: 20 });
-  gsap.set(titleRef.current, { opacity: 0, y: 40 });
-  gsap.set(descRef.current, { opacity: 0, y: 25 });
+  if (!subtitleRef.current || !titleRef.current || !descRef.current) return;
 
-  const tl = gsap.timeline();
+  const splitSubtitle = new SplitText(subtitleRef.current, { type: "words" });
+  const splitDesc = new SplitText(descRef.current, { type: "words" });
 
-  tl.to(subtitleRef.current, { opacity: 1, x: 0, duration: 0.6, ease: "power3.inOut" })
-    .to(titleRef.current, { opacity: 1, y: 0, duration: 0.9, ease: "power3.inOut" }, "-=0.3")
-    .to(descRef.current, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, "-=0.4");
+  const tl = gsap.timeline({
+    defaults: { ease: "power3.inOut" },
+  });
+
+  tl.from(splitSubtitle.words, {
+    yPercent: 80,
+    opacity: 0,
+    stagger: 0.04,
+    duration: 0.5,
+  })
+
+    .from(
+      titleRef.current,
+      {
+        yPercent: 100,
+        opacity: 0,
+        stagger: 0.05,
+        duration: 0.9,
+      },
+      "-=0.6",
+    )
+
+    .from(
+      splitDesc.words,
+      {
+        yPercent: 60,
+        opacity: 0,
+        stagger: 0.02,
+        duration: 0.8,
+      },
+      "-=0.8",
+    );
 
   return () => {
+    splitSubtitle.revert();
+    splitDesc.revert();
     tl.kill();
   };
 }
@@ -39,29 +61,26 @@ export function gallerySectionAnimation({
   sectionRef,
   carouselRef,
 }: GallerySectionAnimationProps) {
-  const section = sectionRef.current;
-  if (!section) return;
-
-  gsap.set(carouselRef.current, { opacity: 0, y: 50, scale: 0.98 });
+  if (!sectionRef.current || !carouselRef.current) return;
 
   const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: section,
-      start: "top 78%",
+      trigger: sectionRef.current,
+      start: "top 75%",
       once: true,
     },
   });
 
-  tl.to(carouselRef.current, {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    duration: 1.1,
+  tl.from(carouselRef.current, {
+    opacity: 0,
+    y: 160,
+    scale: 1.2,
+    duration: 1.2,
     ease: "expo.out",
   });
 
   return () => {
+    tl.scrollTrigger?.kill();
     tl.kill();
-    ScrollTrigger.getAll().forEach((t) => t.kill());
   };
 }

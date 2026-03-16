@@ -116,12 +116,7 @@ export const contactItems = [
     value: "+20 109 900 2416",
     href: "tel:+201099002416",
   },
-  {
-    icon: Globe,
-    label: "الموقع الإلكتروني",
-    value: "www.bahrya.com",
-    href: "https://www.bahrya.com",
-  },
+
   {
     icon: Mail,
     label: "البريد الإلكتروني",

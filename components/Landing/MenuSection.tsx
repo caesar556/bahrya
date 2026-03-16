@@ -38,8 +38,6 @@ export default function MenuSection() {
       ref={sectionRef}
       className="relative bg-white overflow-hidden pt-24"
     >
-      <div className="absolute top-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_80%_60%_at_70%_0%,rgba(186,230,255,0.3),transparent)] pointer-events-none" />
-
       <MenuHero
         overlineRef={overlineRef}
         headlineRef={headlineRef}

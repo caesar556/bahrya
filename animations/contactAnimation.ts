@@ -1,52 +1,67 @@
+import { ContactAnimationProps } from "@/types/contact";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RefObject } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
-
-interface ContactAnimationProps {
-  sectionRef: RefObject<HTMLElement | null>;
-  lottieRef: RefObject<HTMLDivElement | null>;
-  cardRef: RefObject<HTMLDivElement | null>;
-}
 
 export function contactAnimation({
   sectionRef,
   lottieRef,
   cardRef,
 }: ContactAnimationProps) {
-  const section = sectionRef.current;
-  if (!section) return;
-
-  gsap.set(lottieRef.current, { opacity: 0, x: -50 });
-  gsap.set(cardRef.current, { opacity: 0, x: 50 });
+  if (!sectionRef.current || !lottieRef.current || !cardRef.current) return;
 
   const tl = gsap.timeline({
+    defaults: { ease: "power3.inOut" },
     scrollTrigger: {
-      trigger: section,
-      start: "top 72%",
+      trigger: sectionRef.current,
+      start: "top 78%",
       once: true,
     },
+  });
+
+  gsap.set(lottieRef.current, {
+    opacity: 0,
+    x: -190,
+    y: 130,
+    scale: 1.1,
+    filter: "blur(10px)",
+  });
+
+  gsap.set(cardRef.current, {
+    opacity: 0,
+    x: 190,
+    y: 130,
+    scale: 1.2,
+    filter: "blur(10px)",
   });
 
   tl.to(lottieRef.current, {
     opacity: 1,
     x: 0,
-    duration: 1.0,
-    ease: "power3.inOut",
-  }).to(
-    cardRef.current,
-    {
-      opacity: 1,
-      x: 0,
-      duration: 1.0,
-      ease: "power3.inOut",
-    },
-    "-=0.6"
-  );
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    duration: 1.6,
+    ease: "expo.out",
+  })
+
+    .to(
+      cardRef.current,
+      {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        filter: "blur(0px)",
+        duration: 1.6,
+        ease: "expo.out",
+      },
+      "-=1.1",
+    );
 
   return () => {
+    tl.scrollTrigger?.kill();
     tl.kill();
-    ScrollTrigger.getAll().forEach((t) => t.kill());
   };
 }
