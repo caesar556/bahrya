@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import animationData from "@/public/animation/Chef cooking fish.json";
 import { Card, CardContent } from "@/components/ui/card";
 import ContactHeader from "./contact/ContactHeader";
@@ -10,6 +10,13 @@ import { contactItems, socialLinks } from "@/constants/constant";
 import ContactItem from "./contact/ContactItem";
 import SocialButton from "./contact/SocialButton";
 import { contactAnimation } from "@/animations/contactAnimation";
+
+const Lottie = dynamic(() => import("lottie-react"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-64 md:w-80 h-64 md:h-80 bg-sky-100/30 rounded-3xl animate-pulse" />
+  ),
+});
 
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement | null>(null);

@@ -32,8 +32,7 @@ export default function MenuCinematicFrame({
       <div
         className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
         style={{
-          backgroundImage:
-            "url('https://grainy-gradients.vercel.app/noise.svg')",
+          backgroundImage: "url('/noise.svg')",
         }}
       />
 
