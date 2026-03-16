@@ -111,7 +111,7 @@ export const aboutAnimation = ({
     )
 
     .from(
-      statsRef.current ? gsap.utils.toArray(statsRef.current.children) : [],
+      statsRef.current.filter(Boolean),
       {
         y: 30,
         opacity: 0,

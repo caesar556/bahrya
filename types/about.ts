@@ -7,5 +7,5 @@ export type AboutAnimationProps = {
   sublineSecondRef: React.RefObject<HTMLParagraphElement | null>;
   buttonsRef: React.RefObject<HTMLDivElement | null>;
   valuesRef: React.MutableRefObject<(HTMLElement | null)[]>;
-  statsRef: React.RefObject<HTMLDivElement | null>;
+  statsRef: React.MutableRefObject<(HTMLDivElement | null)[]>;
 };

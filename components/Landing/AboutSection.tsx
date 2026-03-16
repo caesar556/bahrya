@@ -24,7 +24,7 @@ export default function AboutSection() {
 
   const valuesRef = useRef<HTMLElement[]>([]);
   const buttonsRef = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useGSAP(() => {
     const cleanup = aboutAnimation({
@@ -164,7 +164,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <AboutStats ref={statsRef} />
+        <AboutStats statsRef={statsRef} />
       </div>
     </section>
   );
