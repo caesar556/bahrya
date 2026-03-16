@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 import Image from "next/image";
 import { MenuHeroProps } from "@/types/menu";
 
@@ -9,7 +9,7 @@ export default function MenuHero({
 }: MenuHeroProps) {
   return (
     <section
-      className="relative  py-8  px-6 md:px-12 bg-white overflow-hidden"
+      className="relative border-t border-gray-200  py-8  px-6 md:px-12 bg-white overflow-hidden"
       dir="rtl"
     >
       <div className="absolute inset-0 flex justify-center">

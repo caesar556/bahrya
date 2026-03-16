@@ -42,7 +42,7 @@ export default function GallerySection() {
   });
 
   return (
-    <section id="gallery" ref={sectionRef} dir="rtl" className="bg-white">
+    <section id="gallery" ref={sectionRef} dir="rtl" className="bg-white border-t border-gray-200">
       <div className="mt-12">
         <div className="mb-8">
           <GallerySectionHeader />

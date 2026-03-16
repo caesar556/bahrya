@@ -23,7 +23,7 @@ export function animateText({
     const tween = gsap.from(titleRef.current, {
       x: -50, // أقل حركة أفقية
       opacity: 0,
-      duration: 1.8, // أطول مدة
+      duration: 1, // أطول مدة
       ease: "power1.out", // smooth easing
       scrollTrigger: {
         trigger: titleRef.current,
@@ -38,7 +38,7 @@ export function animateText({
     const tween = gsap.from(subtitleRef.current, {
       y: 50,
       opacity: 0,
-      duration: 1.4,
+      duration: 1.3,
       delay: 0.2,
       ease: "power1.out",
       scrollTrigger: {
@@ -55,10 +55,10 @@ export function animateText({
     splitInstances.push(split);
 
     const tween = gsap.from(split.words, {
-      yPercent: 50, 
+      yPercent: 50,
       opacity: 0,
-      stagger: 0.1, 
-      duration: 1.8,
+      stagger: 0.1,
+      duration: 1.4,
       ease: "power1.out",
       scrollTrigger: {
         trigger: splitRef.current,

@@ -54,7 +54,7 @@ export function contactAnimation({
         y: 0,
         scale: 1,
         filter: "blur(0px)",
-        duration: 1,
+        duration: 0.8 ,
         ease: "expo.out",
       },
       "-=1.1",
