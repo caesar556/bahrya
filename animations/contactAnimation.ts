@@ -15,23 +15,23 @@ export function contactAnimation({
     defaults: { ease: "power3.inOut" },
     scrollTrigger: {
       trigger: sectionRef.current,
-      start: "top 78%",
+      start: "top center",
       once: true,
     },
   });
 
   gsap.set(lottieRef.current, {
     opacity: 0,
-    x: -190,
-    y: 130,
+    x: -90,
+    y: 30,
     scale: 1.1,
     filter: "blur(10px)",
   });
 
   gsap.set(cardRef.current, {
     opacity: 0,
-    x: 190,
-    y: 130,
+    x: 90,
+    y: 30,
     scale: 1.2,
     filter: "blur(10px)",
   });
@@ -42,7 +42,7 @@ export function contactAnimation({
     y: 0,
     scale: 1,
     filter: "blur(0px)",
-    duration: 1.6,
+    duration: 1.2,
     ease: "expo.out",
   })
 
@@ -54,7 +54,7 @@ export function contactAnimation({
         y: 0,
         scale: 1,
         filter: "blur(0px)",
-        duration: 1.6,
+        duration: 1,
         ease: "expo.out",
       },
       "-=1.1",

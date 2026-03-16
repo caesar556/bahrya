@@ -12,88 +12,104 @@ export default function MenuCinematicFrame({
   pillarsRef,
 }: MenuCinematicFrameProps) {
   return (
-    <div
+    <section
       ref={frameRef}
-      className="relative overflow-hidden opacity-0"
+      className="relative overflow-hidden opacity-0 bg-black"
       style={{
-        height: "clamp(420px, 78vh, 860px)",
+        height: "clamp(480px,82vh,920px)",
         width: "100vw",
         marginLeft: "calc(-50vw + 50%)",
       }}
     >
+      {/* background image */}
       <Image
         src="/about-bg.jpg"
-        alt="مأكولات بحرية بحرية"
+        alt="مأكولات بحرية"
         fill
-        className="object-cover object-center"
-        loading="lazy"
+        priority
+        className="object-cover object-center scale-[1.08]"
       />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-slate-900/10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-transparent to-slate-950/20" />
+      {/* cinematic darkness */}
+      <div className="absolute inset-0 bg-black/55" />
 
+      {/* light reflection (sea feel) */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_40%,rgba(255,255,255,0.08),transparent_60%)]" />
+
+      {/* grain texture */}
+      <div
+        className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url('https://grainy-gradients.vercel.app/noise.svg')",
+        }}
+      />
+
+      {/* huge background word */}
       <div
         aria-hidden
-        className="absolute top-6 left-1/2 -translate-x-1/2 select-none pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none pointer-events-none"
       >
         <span
-          className="font-amiri text-[clamp(5rem,16vw,14rem)] leading-none text-white/5"
+          className="font-amiri text-[clamp(8rem,20vw,20rem)] text-white/[0.035]"
           style={{ WebkitTextStroke: "1px rgba(255,255,255,0.07)" }}
         >
           بحرية
         </span>
       </div>
 
-      <div className="absolute top-8 right-8 md:top-10 md:right-12" dir="rtl">
-        Bilal Hussien
+      {/* top brand */}
+      <div
+        className="absolute top-12 right-10 md:right-14 text-white/80 font-cairo tracking-[0.2em] text-xs"
+        dir="rtl"
+      >
+        مطعم بحرية
       </div>
 
+      {/* vertical editorial decoration */}
       <div
-        className="absolute top-1/2 left-12 -translate-y-1/2 hidden lg:flex flex-col items-center gap-3"
+        className="absolute left-14 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-4"
         aria-hidden
       >
         <span
-          className="font-cairo text-white/25 text-[10px] tracking-[0.4em] uppercase"
+          className="font-cairo text-white/25 text-[10px] tracking-[0.5em]"
           style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
-          Bahrya Seafood
+          SEA FOOD
         </span>
-        <span className="w-px h-16 bg-white/15" />
+        <span className="w-px h-24 bg-white/20" />
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0" dir="rtl">
+      {/* floating pillars panel */}
+      <div
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 w-full px-6"
+        dir="rtl"
+      >
         <div
           ref={pillarsRef}
-          className="backdrop-blur-xl bg-white/8 border-t border-white/10"
+          className="max-w-6xl mx-auto backdrop-blur-xl bg-white/[0.06] border border-white/10 rounded-2xl shadow-2xl"
         >
-          <div className="max-w-6xl mx-auto px-6 md:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-3">
-              {menuPillars.map((pillar, i) => (
-                <div
-                  key={i}
-                  className={`group py-7 md:py-8 px-0 md:px-8
-                    ${i > 0 ? "md:border-r border-t md:border-t-0 border-white/10" : ""}
-                  `}
-                >
-                  <div className="flex items-start gap-5">
-                    <span className="font-amiri text-3xl text-white/20 leading-none shrink-0 mt-1 group-hover:text-sky-400/50 transition-colors duration-500">
-                      {pillar.number}
-                    </span>
-                    <div>
-                      <h3 className="font-amiri text-xl text-white/90 mb-2 group-hover:text-sky-200 transition-colors duration-500">
-                        {pillar.title}
-                      </h3>
-                      <p className="font-cairo text-white/45 text-xs leading-relaxed group-hover:text-white/60 transition-colors duration-500">
-                        {pillar.desc}
-                      </p>
-                    </div>
-                  </div>
+          <div className="grid md:grid-cols-3 gap-10 px-8 py-10">
+            {menuPillars.map((pillar, i) => (
+              <div key={i} className="group flex items-start gap-5">
+                <span className="font-amiri text-4xl text-white/20 group-hover:text-sky-400 transition-colors duration-500">
+                  {pillar.number}
+                </span>
+
+                <div>
+                  <h3 className="font-amiri text-xl text-white mb-2 group-hover:text-sky-300 transition-colors duration-500">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="font-cairo text-white/60 text-sm leading-relaxed">
+                    {pillar.desc}
+                  </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

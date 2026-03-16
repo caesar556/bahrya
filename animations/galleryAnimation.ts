@@ -25,7 +25,7 @@ export function gallerySlideAnimation({
     yPercent: 80,
     opacity: 0,
     stagger: 0.04,
-    duration: 0.5,
+    duration: 1,
   })
 
     .from(
@@ -34,7 +34,7 @@ export function gallerySlideAnimation({
         yPercent: 100,
         opacity: 0,
         stagger: 0.05,
-        duration: 0.9,
+        duration: 1.1,
       },
       "-=0.6",
     )
@@ -45,7 +45,7 @@ export function gallerySlideAnimation({
         yPercent: 60,
         opacity: 0,
         stagger: 0.02,
-        duration: 0.8,
+        duration: 1.2,
       },
       "-=0.8",
     );
@@ -75,7 +75,7 @@ export function gallerySectionAnimation({
     opacity: 0,
     y: 160,
     scale: 1.2,
-    duration: 1.2,
+    duration: 0.5,
     ease: "expo.out",
   });
 

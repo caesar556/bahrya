@@ -34,7 +34,7 @@ export default function ContactSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div
             ref={lottieRef}
-            className="flex justify-center bg-gray-200 rounded-lg py-4 shadow-lg"
+            className="flex justify-center bg-gray-200 rounded-lg py-4 shadow-lg will-change-[transform,opacity,filter]"
           >
             <div className="relative">
               <div className="absolute inset-0 rounded-3xl bg-sky-100/60 blur-2xl scale-110" />
@@ -45,7 +45,7 @@ export default function ContactSection() {
           </div>
 
           <div ref={cardRef}>
-            <Card className="rounded-3xl border-sky-100 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <Card className="rounded-3xl border-sky-100 shadow-lg hover:shadow-xl transition-shadow duration-300 will-change-[transform,opacity,filter]">
               <CardContent className="p-8 space-y-2">
                 {contactItems.map((item) => (
                   <ContactItem key={item.label} {...item} />

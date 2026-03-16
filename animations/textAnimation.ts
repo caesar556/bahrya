@@ -21,29 +21,29 @@ export function animateText({
   // Title animation
   if (titleRef?.current) {
     const tween = gsap.from(titleRef.current, {
-      x: -100,
+      x: -50, // أقل حركة أفقية
       opacity: 0,
-      duration: 0.8,
-      ease: "power3.inOut",
+      duration: 1.8, // أطول مدة
+      ease: "power1.out", // smooth easing
       scrollTrigger: {
         trigger: titleRef.current,
-        start: "top 80%",
+        start: "top 85%", // يبدأ شوية بعد الظهور
         toggleActions: "play none none none",
       },
     });
     triggers.push(tween.scrollTrigger!);
   }
 
-  // Subtitle animation
   if (subtitleRef?.current) {
     const tween = gsap.from(subtitleRef.current, {
-      y: 100,
+      y: 50,
       opacity: 0,
-      duration: 0.9,
-      ease: "power3.inOut",
+      duration: 1.4,
+      delay: 0.2,
+      ease: "power1.out",
       scrollTrigger: {
         trigger: subtitleRef.current,
-        start: "top 80%",
+        start: "top 85%",
         toggleActions: "play none none none",
       },
     });
@@ -55,14 +55,14 @@ export function animateText({
     splitInstances.push(split);
 
     const tween = gsap.from(split.words, {
-      yPercent: 100,
+      yPercent: 50, 
       opacity: 0,
-      stagger: 0.05,
-      duration: 1.2,
-      ease: "power3.inOut",
+      stagger: 0.1, 
+      duration: 1.8,
+      ease: "power1.out",
       scrollTrigger: {
         trigger: splitRef.current,
-        start: "top 80%",
+        start: "top 85%",
         toggleActions: "play none none none",
       },
     });
