@@ -1,14 +1,11 @@
+import { SlideProps } from "@/types/slider";
 import Image from "next/image";
 
-type SlideProps = {
-  image: string;
-  subtitle: string;
-  title: string;
-  desc: string;
-  priority?: boolean;
-};
-
-function SlideContent({ subtitle, title, desc }: Omit<SlideProps, "image" | "priority">) {
+function SlideContent({
+  subtitle,
+  title,
+  desc,
+}: Omit<SlideProps, "image" | "priority">) {
   return (
     <div
       className="absolute inset-0 flex items-end pb-16 md:pb-20 px-8 md:px-20"
@@ -36,7 +33,13 @@ function SlideContent({ subtitle, title, desc }: Omit<SlideProps, "image" | "pri
   );
 }
 
-export default function GallerySlide({ image, subtitle, title, desc, priority = false }: SlideProps) {
+export default function GallerySlide({
+  image,
+  subtitle,
+  title,
+  desc,
+  priority = false,
+}: SlideProps) {
   return (
     <div className="relative w-full h-[500px] md:h-[640px] overflow-hidden">
       <Image

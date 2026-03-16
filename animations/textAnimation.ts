@@ -39,7 +39,7 @@ export function animateText({
     const tween = gsap.from(subtitleRef.current, {
       y: 100,
       opacity: 0,
-      duration: 0.8,
+      duration: 0.9,
       ease: "power3.inOut",
       scrollTrigger: {
         trigger: subtitleRef.current,
@@ -58,7 +58,7 @@ export function animateText({
       yPercent: 100,
       opacity: 0,
       stagger: 0.05,
-      duration: 0.8,
+      duration: 1.2,
       ease: "power3.inOut",
       scrollTrigger: {
         trigger: splitRef.current,

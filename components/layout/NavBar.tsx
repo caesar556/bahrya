@@ -106,7 +106,6 @@ export default function NavBar() {
         </nav>
 
         <button
-          ref={mobileBtnRef}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className={clsx(
             "md:hidden w-10 h-10 flex items-center justify-center rounded-xl transition duration-300",
