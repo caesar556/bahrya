@@ -12,13 +12,21 @@ export const branchesAnimation = ({
 }: BranchesAnimationProps) => {
   if (!sectionRef.current || !titleRef.current) return;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
   const ctx = gsap.context(() => {
     const splitTitle = new SplitText(titleRef.current!, {
       type: "words",
     });
 
     const tl = gsap.timeline({
-      defaults: { ease: "power3.inOut" },
+      defaults: { ease: "power2.out", force3D: true },
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top 70%",
@@ -27,19 +35,18 @@ export const branchesAnimation = ({
     });
 
     tl.from(headerRef.current, {
-      x: 120,
+      x: 40,
       opacity: 0,
-      duration: 0.7,
+      duration: 0.6,
     }).from(
       splitTitle.words,
       {
-        y: 180,
+        y: 50,
         opacity: 0,
         stagger: 0.05,
-        duration: 1,
-        ease: "power2.inOut",
+        duration: 0.7,
       },
-      "-=0.4",
+      "-=0.3",
     );
 
     const container = statsContainerRef?.current ?? sectionRef.current;
@@ -52,11 +59,12 @@ export const branchesAnimation = ({
 
     if (stats.length) {
       gsap.from(stats, {
-        x: 300,
+        x: 50,
         opacity: 0,
-        stagger: 0.12,
-        duration: 0.8,
-        ease: "power3.inOut",
+        stagger: 0.1,
+        duration: 0.6,
+        ease: "power2.out",
+        force3D: true,
         scrollTrigger: {
           trigger: container,
           start: "top 85%",

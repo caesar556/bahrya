@@ -15,8 +15,28 @@ export function menuAnimation({
 }: MenuAnimationProps) {
   if (!sectionRef.current) return;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
+  gsap.set(overlineRef.current, { opacity: 0, x: 20 });
+  gsap.set(headlineRef.current, { opacity: 0, y: 40 });
+  gsap.set(subRef.current, { opacity: 0, x: 40 });
+  gsap.set(frameRef.current, {
+    opacity: 0,
+    y: 40,
+    scale: 0.97,
+    willChange: "transform, opacity",
+  });
+  gsap.set(pillarsRef.current, { opacity: 0, y: 24 });
+  gsap.set(ctaRef.current, { opacity: 0, y: 20 });
+
   const tl = gsap.timeline({
-    defaults: { ease: "power3.inOut" },
+    defaults: { ease: "power2.out" },
     scrollTrigger: {
       trigger: sectionRef.current,
       start: "top 72%",
@@ -24,45 +44,18 @@ export function menuAnimation({
     },
   });
 
-  gsap.set(overlineRef.current, { opacity: 0, x: 30 });
-  gsap.set(headlineRef.current, { opacity: 0, y: 80 });
-  gsap.set(subRef.current, { opacity: 0, x: 150 });
-
-  gsap.set(frameRef.current, {
-    opacity: 0,
-    y: 60,
-    scale: 0.92,
-    filter: "blur(14px)",
-    willChange: "transform, opacity, filter",
-  });
-
-  gsap.set(pillarsRef.current, { opacity: 0, y: 40 });
-  gsap.set(ctaRef.current, { opacity: 0, y: 30 });
-
-  tl.to(overlineRef.current, {
-    opacity: 1,
-    x: 0,
-    duration: 0.7,
-  })
+  tl.to(overlineRef.current, { opacity: 1, x: 0, duration: 0.5 })
 
     .to(
       headlineRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.1,
-      },
-      "-=0.35",
+      { opacity: 1, y: 0, duration: 0.7 },
+      "-=0.3",
     )
 
     .to(
       subRef.current,
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-      },
-      "-=0.6",
+      { opacity: 1, x: 0, duration: 0.6 },
+      "-=0.4",
     )
 
     .to(
@@ -71,31 +64,27 @@ export function menuAnimation({
         opacity: 1,
         y: 0,
         scale: 1,
-        filter: "blur(0px)",
-        duration: 1.3,
+        duration: 0.9,
         ease: "expo.out",
+        onComplete: () => {
+          if (frameRef.current) {
+            frameRef.current.style.willChange = "auto";
+          }
+        },
       },
       "-=0.3",
     )
 
     .to(
       pillarsRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-      },
-      "-=0.9",
+      { opacity: 1, y: 0, duration: 0.7 },
+      "-=0.7",
     )
 
     .to(
       ctaRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-      },
-      "-=0.5",
+      { opacity: 1, y: 0, duration: 0.6 },
+      "-=0.4",
     );
 
   return () => {

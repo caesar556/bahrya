@@ -11,8 +11,28 @@ export function contactAnimation({
 }: ContactAnimationProps) {
   if (!sectionRef.current || !lottieRef.current || !cardRef.current) return;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
+  gsap.set(lottieRef.current, {
+    opacity: 0,
+    y: 30,
+    willChange: "transform, opacity",
+  });
+
+  gsap.set(cardRef.current, {
+    opacity: 0,
+    y: 30,
+    willChange: "transform, opacity",
+  });
+
   const tl = gsap.timeline({
-    defaults: { ease: "power3.inOut" },
+    defaults: { ease: "power2.out" },
     scrollTrigger: {
       trigger: sectionRef.current,
       start: "top center",
@@ -20,43 +40,25 @@ export function contactAnimation({
     },
   });
 
-  gsap.set(lottieRef.current, {
-    opacity: 0,
-    x: -90,
-    y: 30,
-    scale: 1.1,
-    filter: "blur(10px)",
-  });
-
-  gsap.set(cardRef.current, {
-    opacity: 0,
-    x: 90,
-    y: 30,
-    scale: 1.2,
-  });
-
   tl.to(lottieRef.current, {
     opacity: 1,
-    x: 0,
     y: 0,
-    scale: 1,
-    filter: "blur(0px)",
-    duration: 1.2,
-    ease: "expo.out",
-  })
-
-    .to(
-      cardRef.current,
-      {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        duration: 0.8,
-        ease: "expo.out",
+    duration: 0.7,
+    onComplete: () => {
+      if (lottieRef.current) lottieRef.current.style.willChange = "auto";
+    },
+  }).to(
+    cardRef.current,
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      onComplete: () => {
+        if (cardRef.current) cardRef.current.style.willChange = "auto";
       },
-      "-=1.1",
-    );
+    },
+    "-=0.5",
+  );
 
   return () => {
     tl.scrollTrigger?.kill();

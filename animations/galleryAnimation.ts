@@ -3,9 +3,9 @@ import {
   GallerySlideAnimationProps,
 } from "@/types/slider";
 import gsap from "gsap";
-import { ScrollTrigger, SplitText } from "gsap/all";
+import { ScrollTrigger } from "gsap/all";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 export function gallerySlideAnimation({
   subtitleRef,
@@ -14,45 +14,45 @@ export function gallerySlideAnimation({
 }: GallerySlideAnimationProps) {
   if (!subtitleRef.current || !titleRef.current || !descRef.current) return;
 
-  const splitSubtitle = new SplitText(subtitleRef.current, { type: "words" });
-  const splitDesc = new SplitText(descRef.current, { type: "words" });
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
 
   const tl = gsap.timeline({
-    defaults: { ease: "power3.inOut" },
+    defaults: { ease: "power2.out", force3D: true },
   });
 
-  tl.from(splitSubtitle.words, {
-    yPercent: 80,
+  tl.from(subtitleRef.current, {
+    y: 16,
     opacity: 0,
-    stagger: 0.04,
-    duration: 1,
+    duration: 0.6,
   })
 
     .from(
       titleRef.current,
       {
-        yPercent: 100,
+        y: 24,
         opacity: 0,
-        stagger: 0.05,
-        duration: 1.1,
+        duration: 0.7,
       },
-      "-=0.6",
+      "-=0.4",
     )
 
     .from(
-      splitDesc.words,
+      descRef.current,
       {
-        yPercent: 60,
+        y: 16,
         opacity: 0,
-        stagger: 0.02,
-        duration: 1.2,
+        duration: 0.6,
       },
-      "-=0.8",
+      "-=0.4",
     );
 
   return () => {
-    splitSubtitle.revert();
-    splitDesc.revert();
     tl.kill();
   };
 }
@@ -62,6 +62,14 @@ export function gallerySectionAnimation({
   carouselRef,
 }: GallerySectionAnimationProps) {
   if (!sectionRef.current || !carouselRef.current) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
 
   const tl = gsap.timeline({
     scrollTrigger: {
@@ -73,10 +81,10 @@ export function gallerySectionAnimation({
 
   tl.from(carouselRef.current, {
     opacity: 0,
-    y: 160,
-    scale: 1.2,
-    duration: 0.5,
-    ease: "expo.out",
+    y: 40,
+    duration: 0.7,
+    ease: "power2.out",
+    force3D: true,
   });
 
   return () => {

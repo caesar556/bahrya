@@ -22,16 +22,24 @@ export const aboutAnimation = ({
   )
     return;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
   const splitFirst = new SplitText(sublineFirstRef.current, {
-    type: "words",
+    type: "lines",
   });
 
   const splitSecond = new SplitText(sublineSecondRef.current, {
-    type: "words",
+    type: "lines",
   });
 
   const tl = gsap.timeline({
-    defaults: { ease: "power3.inOut" },
+    defaults: { ease: "power2.out", force3D: true },
     scrollTrigger: {
       trigger: sectionRef.current,
       start: "top 70%",
@@ -40,85 +48,83 @@ export const aboutAnimation = ({
   });
 
   tl.from(imageRef.current, {
-    scale: 1.2,
+    scale: 1.05,
     opacity: 0,
-    duration: 1.2,
+    duration: 0.8,
   })
 
     .from(
       badgeRef.current,
       {
-        y: 80,
+        y: 30,
         opacity: 0,
-        duration: 0.5,
-      },
-      "-=0.7",
-    )
-
-    .from(
-      headlineRef.current,
-      {
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
+        duration: 0.4,
       },
       "-=0.5",
     )
 
     .from(
-      splitFirst.words,
-      {
-        yPercent: 80,
-        opacity: 0,
-        stagger: 0.05,
-        duration: 0.8,
-        ease: "power2.inOut",
-      },
-      "-=0.4",
-    )
-
-    .from(
-      splitSecond.words,
-      {
-        yPercent: 80,
-        opacity: 0,
-        stagger: 0.05,
-        duration: 0.8,
-        ease: "power2.inOut",
-      },
-      "-=0.4",
-    )
-
-    .from(
-      valuesRef.current.filter(Boolean),
+      headlineRef.current,
       {
         y: 30,
         opacity: 0,
-        stagger: 0.12,
         duration: 0.6,
       },
       "-=0.3",
     )
 
     .from(
-      buttonsRef.current,
+      splitFirst.lines,
       {
         y: 20,
         opacity: 0,
+        stagger: 0.08,
+        duration: 0.6,
+      },
+      "-=0.3",
+    )
+
+    .from(
+      splitSecond.lines,
+      {
+        y: 20,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.6,
+      },
+      "-=0.3",
+    )
+
+    .from(
+      valuesRef.current.filter(Boolean),
+      {
+        y: 20,
+        opacity: 0,
+        stagger: 0.08,
         duration: 0.5,
       },
       "-=0.2",
     )
 
     .from(
+      buttonsRef.current,
+      {
+        y: 16,
+        opacity: 0,
+        duration: 0.4,
+      },
+      "-=0.1",
+    )
+
+    .from(
       statsRef.current.filter(Boolean),
       {
-        y: 30,
+        y: 20,
         opacity: 0,
-        stagger: 0.12,
-        duration: 0.6,
+        stagger: 0.08,
+        duration: 0.5,
       },
-      "-=0.2",
+      "-=0.1",
     );
 
   return () => {

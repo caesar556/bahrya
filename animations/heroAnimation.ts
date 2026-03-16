@@ -20,6 +20,14 @@ export const heroAnimation = ({
   )
     return;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
   const splitHeadline = new SplitText(headlineSplitRef.current, {
     type: "words",
   });
@@ -30,81 +38,81 @@ export const heroAnimation = ({
 
   const cta = gsap.utils.toArray<HTMLDivElement>(".hero-cta");
 
-
   const tl = gsap.timeline({
     defaults: {
-      ease: "power3.out",
+      ease: "power2.out",
+      force3D: true,
     },
   });
 
   tl.from(imageRef.current, {
-    scale: 1.4,
-    duration: 1.8,
+    scale: 1.08,
+    duration: 1.2,
     ease: "power2.out",
   })
 
     .from(
       headlineRef.current,
       {
-        y: 120,
+        y: 50,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.7,
       },
-      "-=1.2",
+      "-=0.8",
     )
 
     .from(
       splitHeadline.words,
       {
-        yPercent: -120,
+        yPercent: -80,
         opacity: 0,
-        stagger: 0.06,
-        duration: 0.9,
-        ease: "power4.inOut",
+        stagger: 0.05,
+        duration: 0.7,
+        ease: "power3.out",
       },
-      "-=0.6",
+      "-=0.5",
     )
+
     .from(
       cta,
       {
         opacity: 0,
-        ease: "power2.inOut",
-        duration: 0.6,
+        duration: 0.5,
       },
-      "-=0.5",
+      "-=0.3",
     )
 
     .from(
       splitSubline.words,
       {
-        yPercent: 80,
+        yPercent: 60,
         opacity: 0,
-        stagger: 0.09,
-        duration: 0.7,
-        ease: "power2.inOut",
+        stagger: 0.04,
+        duration: 0.6,
+        ease: "power2.out",
       },
-      "-=0.5",
+      "-=0.4",
     )
 
     .from(
       statsRef.current,
       {
-        y: 20,
+        y: 16,
         opacity: 0,
-        stagger: 0.15,
-        duration: 0.6,
+        stagger: 0.1,
+        duration: 0.5,
       },
-      "-=0.4",
+      "-=0.3",
     )
 
     .from(
       indicatorRef.current,
       {
         opacity: 0,
-        y: 10,
-        duration: 0.5,
+        y: 8,
+        duration: 0.4,
       },
-      "-=0.2",
+      "-=0.1",
     );
 
   return () => {

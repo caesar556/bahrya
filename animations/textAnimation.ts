@@ -15,19 +15,27 @@ export function animateText({
   subtitleRef,
   splitRef,
 }: AnimateTextProps) {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return () => {};
+  }
+
   const splitInstances: SplitText[] = [];
   const triggers: ScrollTrigger[] = [];
 
-  // Title animation
   if (titleRef?.current) {
     const tween = gsap.from(titleRef.current, {
-      x: -50, // أقل حركة أفقية
+      x: -30,
       opacity: 0,
-      duration: 1, // أطول مدة
-      ease: "power1.out", // smooth easing
+      duration: 0.7,
+      ease: "power2.out",
+      force3D: true,
       scrollTrigger: {
         trigger: titleRef.current,
-        start: "top 85%", // يبدأ شوية بعد الظهور
+        start: "top 85%",
         toggleActions: "play none none none",
       },
     });
@@ -36,11 +44,12 @@ export function animateText({
 
   if (subtitleRef?.current) {
     const tween = gsap.from(subtitleRef.current, {
-      y: 50,
+      y: 24,
       opacity: 0,
-      duration: 1.3,
-      delay: 0.2,
-      ease: "power1.out",
+      duration: 0.7,
+      delay: 0.1,
+      ease: "power2.out",
+      force3D: true,
       scrollTrigger: {
         trigger: subtitleRef.current,
         start: "top 85%",
@@ -51,15 +60,16 @@ export function animateText({
   }
 
   if (splitRef?.current) {
-    const split = new SplitText(splitRef.current, { type: "words" });
+    const split = new SplitText(splitRef.current, { type: "lines" });
     splitInstances.push(split);
 
-    const tween = gsap.from(split.words, {
-      yPercent: 50,
+    const tween = gsap.from(split.lines, {
+      y: 20,
       opacity: 0,
-      stagger: 0.1,
-      duration: 1.4,
-      ease: "power1.out",
+      stagger: 0.07,
+      duration: 0.7,
+      ease: "power2.out",
+      force3D: true,
       scrollTrigger: {
         trigger: splitRef.current,
         start: "top 85%",

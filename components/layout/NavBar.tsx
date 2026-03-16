@@ -67,6 +67,7 @@ export default function NavBar() {
             alt="شعار بحرية"
             width={60}
             height={60}
+            style={{ width: "auto", height: "60px" }}
           />
         </Link>
 

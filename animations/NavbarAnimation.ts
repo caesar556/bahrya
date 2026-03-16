@@ -9,29 +9,37 @@ export const navbarAnimation = ({
 }: NavbarRefs) => {
   if (!header) return;
 
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (prefersReducedMotion) {
+    return;
+  }
+
   const ctx = gsap.context(() => {
     const tl = gsap.timeline({
       defaults: {
-        ease: "power3.inOut",
+        ease: "power2.out",
+        force3D: true,
       },
     });
 
     tl.from(header, {
-      y: -80,
+      y: -60,
       opacity: 0,
-      duration: 0.7,
+      duration: 0.6,
     });
 
     if (logo) {
       tl.from(
         logo,
         {
-          scale: 0.8,
-          y: 120,
+          scale: 0.9,
           opacity: 0,
-          duration: 0.5,
+          duration: 0.4,
         },
-        "+=0.8",
+        "-=0.2",
       );
     }
 
@@ -39,12 +47,12 @@ export const navbarAnimation = ({
       tl.from(
         links.children,
         {
-          x: -120,
+          x: -30,
           opacity: 0,
-          stagger: 0.2,
+          stagger: 0.06,
           duration: 0.4,
         },
-        "+=0.6",
+        "-=0.2",
       );
     }
 
@@ -52,11 +60,11 @@ export const navbarAnimation = ({
       tl.from(
         mobileBtn,
         {
-          scale: 0.7,
+          scale: 0.85,
           opacity: 0,
-          duration: 0.4,
+          duration: 0.3,
         },
-        "-=0.6",
+        "-=0.3",
       );
     }
   }, header);
