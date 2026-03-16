@@ -6,8 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { menuAnimation } from "@/animations/menuAnimation";
 
 import MenuHero from "./menu/MenuHero";
-import MenuImageBand from "./menu/MenuImageBand";
-import MenuPillars from "./menu/MenuPillars";
+import MenuCinematicFrame from "./menu/MenuCinematicFrame";
 import MenuTicker from "./menu/MenuTicker";
 import MenuCta from "./menu/MenuCta";
 
@@ -16,8 +15,7 @@ export default function MenuSection() {
   const overlineRef = useRef<HTMLSpanElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
-  const dividerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const pillarsRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
 
@@ -27,8 +25,7 @@ export default function MenuSection() {
       overlineRef,
       headlineRef,
       subRef,
-      dividerRef,
-      imageRef,
+      frameRef,
       pillarsRef,
       ctaRef,
     });
@@ -39,29 +36,21 @@ export default function MenuSection() {
     <section
       id="menu"
       ref={sectionRef}
-      dir="rtl"
-      className="relative bg-white py-24 overflow-hidden"
+      className="relative bg-white overflow-hidden pt-24"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(186,230,255,0.25),transparent)] pointer-events-none" />
+      <div className="absolute top-0 left-0 right-0 h-96 bg-[radial-gradient(ellipse_80%_60%_at_70%_0%,rgba(186,230,255,0.3),transparent)] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6">
-        <MenuHero
-          overlineRef={overlineRef}
-          headlineRef={headlineRef}
-          subRef={subRef}
-          dividerRef={dividerRef}
-        />
+      <MenuHero
+        overlineRef={overlineRef}
+        headlineRef={headlineRef}
+        subRef={subRef}
+      />
 
-        <MenuImageBand imageRef={imageRef} />
-      </div>
+      <MenuCinematicFrame frameRef={frameRef} pillarsRef={pillarsRef} />
 
       <MenuTicker />
 
       <div className="max-w-6xl mx-auto px-6">
-        <div className="border border-slate-100 rounded-3xl overflow-hidden mt-0">
-          <MenuPillars pillarsRef={pillarsRef} />
-        </div>
-
         <MenuCta ctaRef={ctaRef} />
       </div>
     </section>
