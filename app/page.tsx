@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/Landing/HeroSection";
 import JsonLd from "@/components/JsonLd";
@@ -32,11 +33,21 @@ export default function Home() {
     <main>
       <JsonLd />
       <HeroSection />
-      <AboutSection />
-      <GallerySection />
-      <BranchesSection />
-      <MenuSection />
-      <ContactSection />
+      <Suspense fallback={null}>
+        <AboutSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <GallerySection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <BranchesSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <MenuSection />
+      </Suspense>
+      <Suspense fallback={null}>
+        <ContactSection />
+      </Suspense>
     </main>
   );
 }
