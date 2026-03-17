@@ -163,6 +163,11 @@
   img {
     content-visibility: auto;
   }
+
+  footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+  }
 }
 
 .font-cairo {

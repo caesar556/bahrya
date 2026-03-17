@@ -1,8 +1,5 @@
 import { MenuAnimationProps } from "@/types/menu";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger } from "@/lib/gsap-plugins";
 
 export function menuAnimation({
   sectionRef,

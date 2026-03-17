@@ -22,7 +22,7 @@ export default function MenuCinematicFrame({
         alt="مأكولات بحرية"
         fill
         className="object-cover object-center scale-[1.08]"
-        loading="lazy"
+        priority
       />
 
       <div className="absolute inset-0 bg-black/55" />
