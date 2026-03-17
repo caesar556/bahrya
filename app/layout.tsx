@@ -109,7 +109,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <head />
+      <head>
+        <link
+          rel="preload"
+          href="/hero-bg.jpg"
+          as="image"
+          type="image/jpeg"
+        />
+      </head>
       <body
         dir="rtl"
         className={`${cairo.variable} ${amiri.variable} antialiased font-cairo`}

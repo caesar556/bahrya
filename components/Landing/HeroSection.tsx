@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { ChevronDown, Waves } from "lucide-react";
 import HeroCta from "../Cta/HeroCta";
@@ -19,29 +18,14 @@ export default function HeroSection() {
 
   useGSAP(
     () => {
-      let cleanup: (() => void) | undefined;
-      let raf1: number;
-      let raf2: number;
-
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          cleanup =
-            heroAnimation({
-              headlineSplitRef,
-              imageRef,
-              headlineRef,
-              sublineRef,
-              statsRef,
-              indicatorRef,
-            }) ?? undefined;
-        });
+      heroAnimation({
+        headlineSplitRef,
+        imageRef,
+        headlineRef,
+        sublineRef,
+        statsRef,
+        indicatorRef,
       });
-
-      return () => {
-        cancelAnimationFrame(raf1);
-        cancelAnimationFrame(raf2);
-        cleanup?.();
-      };
     },
     { scope: sectionRef },
   );
@@ -53,23 +37,15 @@ export default function HeroSection() {
       className="relative min-h-screen w-full overflow-hidden flex items-center justify-center"
     >
       <div
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: `url('/hero-bg.jpg')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          filter: "brightness(0.55) contrast(1.1) saturate(1.1)",
+        }}
         ref={imageRef}
-        className="absolute inset-0 z-0 overflow-hidden"
-        style={{ willChange: "transform" }}
-      >
-        <Image
-          src="/hero-bg.jpg"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover"
-          style={{
-            filter: "brightness(0.55) contrast(1.1) saturate(1.1)",
-          }}
-        />
-      </div>
+      />
 
       <div
         className="absolute inset-0 z-10"
@@ -123,7 +99,7 @@ export default function HeroSection() {
           مائدتكم، بأسلوب راقٍ وإبداعي لا مثيل له
         </p>
 
-        <HeroCta />
+        <HeroCta  />
 
         <div className="mt-16 mb-6 flex items-center justify-center gap-10 md:gap-16">
           {heroStats.map((stat, i) => (

@@ -1,5 +1,8 @@
 import { ContactAnimationProps } from "@/types/contact";
-import { gsap, ScrollTrigger } from "@/lib/gsap-plugins";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function contactAnimation({
   sectionRef,

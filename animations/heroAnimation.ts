@@ -1,5 +1,8 @@
 import { HeroAnimationProps } from "@/types/hero";
-import { gsap, SplitText } from "@/lib/gsap-plugins";
+import gsap from "gsap";
+import { SplitText } from "gsap/all";
+
+gsap.registerPlugin(SplitText);
 
 export const heroAnimation = ({
   imageRef,

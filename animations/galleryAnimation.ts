@@ -2,7 +2,10 @@ import {
   GallerySectionAnimationProps,
   GallerySlideAnimationProps,
 } from "@/types/slider";
-import { gsap, ScrollTrigger } from "@/lib/gsap-plugins";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function gallerySlideAnimation({
   subtitleRef,

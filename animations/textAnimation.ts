@@ -1,4 +1,8 @@
-import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap-plugins";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
+import { SplitText } from "gsap/all";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 type AnimateTextProps = {
   titleRef?: React.RefObject<HTMLHeadingElement | null>;

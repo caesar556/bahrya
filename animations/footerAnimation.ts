@@ -1,5 +1,8 @@
-import { gsap, ScrollTrigger } from "@/lib/gsap-plugins";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RefObject } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FooterAnimationProps {
   footerRef: RefObject<HTMLElement | null>;

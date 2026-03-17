@@ -1,5 +1,8 @@
 import { BranchesAnimationProps } from "@/types/branches";
-import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap-plugins";
+import gsap from "gsap";
+import { ScrollTrigger, SplitText } from "gsap/all";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export const branchesAnimation = ({
   sectionRef,

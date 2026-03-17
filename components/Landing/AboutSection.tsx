@@ -54,7 +54,7 @@ export default function AboutSection() {
                 width={700}
                 height={520}
                 className="w-full h-[450px] object-cover"
-                loading="lazy"
+                priority
               />
             </div>
 
