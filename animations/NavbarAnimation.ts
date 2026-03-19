@@ -12,7 +12,7 @@ export const navbarAnimation = ({
   const ctx = gsap.context(() => {
     const tl = gsap.timeline({
       defaults: {
-        ease: "power3.inOut",
+        ease: "power3.in",
       },
     });
 

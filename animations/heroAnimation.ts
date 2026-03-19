@@ -54,7 +54,7 @@ export const heroAnimation = (props: HeroAnimationProps) => {
         stagger: isMobile ? 0.04 : 0.07,
         duration: 0.9,
       },
-      "-=1.2",
+      "+=1.2",
     );
     tl.from(
       headlineRef.current,
