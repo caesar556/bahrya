@@ -21,8 +21,14 @@ export const branchesAnimation = (props: BranchesAnimationProps) => {
           type: "words",
         });
 
+        gsap.set(headerRef.current, { opacity: 0, x: -40 });
+        gsap.set(splitTitle.words, {
+          opacity: 0,
+          yPercent: 80,
+        });
+
         const tl = gsap.timeline({
-          defaults: { ease: "power3.inOut" },
+          defaults: { ease: "power3.in" },
         });
 
         const container = statsContainerRef?.current ?? sectionRef.current;
@@ -32,21 +38,21 @@ export const branchesAnimation = (props: BranchesAnimationProps) => {
             )
           : [];
 
-        tl.from(headerRef.current, {
-          x: 40,
-          opacity: 0,
-          duration: 0.6,
+        tl.to(headerRef.current, {
+          x: 0,
+          opacity: 1,
+          duration: 0.9,
         })
 
-          .from(
+          .to(
             splitTitle.words,
             {
-              yPercent: 80,
-              opacity: 0,
+              yPercent: 0,
+              opacity: 1,
               stagger: isMobile ? 0.04 : 0.06,
-              duration: 1,
+              duration: 0.7,
             },
-            "-=0.3",
+            "+=0.1",
           )
 
           .from(
@@ -55,9 +61,9 @@ export const branchesAnimation = (props: BranchesAnimationProps) => {
               x: 40,
               opacity: 0,
               stagger: 0.1,
-              duration: 0.9,
+              duration: 0.8,
             },
-            "+=0.2",
+            "+=0.1",
           );
       },
     });

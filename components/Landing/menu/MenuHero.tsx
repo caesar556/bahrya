@@ -34,7 +34,6 @@ export default function MenuHero({
           قائمة المأكولات البحرية
         </span>
 
-        {/* headline */}
         <div ref={headlineRef}>
           <h1 className="font-amiri text-slate-900 leading-[1.05] text-[clamp(3rem,7vw,6rem)]">
             اكتشف
@@ -56,7 +55,6 @@ export default function MenuHero({
           </h2>
         </div>
 
-        {/* description */}
         <p
           ref={subRef}
           className="font-cairo text-slate-500 text-sm md:text-base leading-loose mt-10 max-w-md"

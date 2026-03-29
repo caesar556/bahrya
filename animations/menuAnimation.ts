@@ -26,10 +26,9 @@ export function menuAnimation(props: MenuAnimationProps) {
       once: true,
       onEnter: () => {
         const tl = gsap.timeline({
-          defaults: { ease: "power2.out" },
+          defaults: { ease: "power2.inOut" },
         });
 
-        // 🎬 flow نظيف زي about
         tl.from(overlineRef.current, {
           x: 20,
           opacity: 0,
@@ -56,7 +55,6 @@ export function menuAnimation(props: MenuAnimationProps) {
             "-=0.4",
           )
 
-          // العنصر الكبير (frame)
           .from(
             frameRef.current,
             {
@@ -70,7 +68,9 @@ export function menuAnimation(props: MenuAnimationProps) {
           )
 
           .from(
-            pillarsRef.current ? Array.from(pillarsRef.current.querySelectorAll(".group")) : [],
+            pillarsRef.current
+              ? Array.from(pillarsRef.current.querySelectorAll(".group"))
+              : [],
             {
               y: 30,
               opacity: 0,

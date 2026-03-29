@@ -55,7 +55,7 @@ export const aboutAnimation = (props: AboutAnimationProps) => {
             "-=0.4",
           )
 
-          .from(headlineRef.current, { yPercent: 80, opacity: 0 }, "-=0.3")
+          .from(headlineRef.current, { yPercent: 80, opacity: 0 }, "+=0.2")
 
           .from(
             splitFirst.words,

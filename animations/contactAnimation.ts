@@ -1,64 +1,48 @@
 import { ContactAnimationProps } from "@/types/contact";
 import { gsap, ScrollTrigger } from "@/lib/gsap-plugins";
-
+import { withAnimationContext } from "@/utils/animationContext";
+import { isReducedMotion } from "@/utils/motion";
 export function contactAnimation({
   sectionRef,
   lottieRef,
   cardRef,
 }: ContactAnimationProps) {
   if (!sectionRef.current || !lottieRef.current || !cardRef.current) return;
+  if (isReducedMotion) return;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  return withAnimationContext(sectionRef, () => {
+    gsap.set([lottieRef.current, cardRef.current], {
+      opacity: 0,
+      y: 60,
+    });
 
-  if (prefersReducedMotion) {
-    return;
-  }
-
-  gsap.set(lottieRef.current, {
-    opacity: 0,
-    y: 30,
-    willChange: "transform, opacity",
-  });
-
-  gsap.set(cardRef.current, {
-    opacity: 0,
-    y: 30,
-    willChange: "transform, opacity",
-  });
-
-  const tl = gsap.timeline({
-    defaults: { ease: "power2.out" },
-    scrollTrigger: {
+    ScrollTrigger.create({
       trigger: sectionRef.current,
-      start: "top center",
+      start: "top 80%",
       once: true,
-    },
-  });
 
-  tl.to(lottieRef.current, {
-    opacity: 1,
-    y: 0,
-    duration: 0.7,
-    onComplete: () => {
-      if (lottieRef.current) lottieRef.current.style.willChange = "auto";
-    },
-  }).to(
-    cardRef.current,
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.7,
-      onComplete: () => {
-        if (cardRef.current) cardRef.current.style.willChange = "auto";
+      onEnter: () => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.inOut" },
+        });
+
+        tl.to(lottieRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          force3D: true,
+        })
+
+          .to(
+            cardRef.current,
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+            },
+            "+=0.2",
+          );
       },
-    },
-    "-=0.5",
-  );
-
-  return () => {
-    tl.scrollTrigger?.kill();
-    tl.kill();
-  };
+    });
+  });
 }
