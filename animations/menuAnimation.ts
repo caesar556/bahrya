@@ -70,14 +70,14 @@ export function menuAnimation(props: MenuAnimationProps) {
           )
 
           .from(
-            pillarsRef.current,
+            pillarsRef.current ? Array.from(pillarsRef.current.querySelectorAll(".group")) : [],
             {
               y: 30,
               opacity: 0,
-              stagger: 0.1,
+              stagger: 0.15,
               duration: 0.7,
             },
-            "+=0.1", // راحة بسيطة بدل -0.7
+            "+=0.1",
           )
 
           .from(

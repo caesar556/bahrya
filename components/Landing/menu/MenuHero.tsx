@@ -28,14 +28,14 @@ export default function MenuHero({
       <div className="relative z-10 max-w-6xl mx-auto">
         <span
           ref={overlineRef}
-          className="flex items-center gap-4 text-xs tracking-[0.45em] text-sky-500 font-cairo mb-10 opacity-0"
+          className="flex items-center gap-4 text-xs tracking-[0.45em] text-sky-500 font-cairo mb-10"
         >
           <span className="w-12 h-px bg-sky-400" />
           قائمة المأكولات البحرية
         </span>
 
         {/* headline */}
-        <div ref={headlineRef} className="opacity-0">
+        <div ref={headlineRef}>
           <h1 className="font-amiri text-slate-900 leading-[1.05] text-[clamp(3rem,7vw,6rem)]">
             اكتشف
           </h1>
@@ -59,7 +59,7 @@ export default function MenuHero({
         {/* description */}
         <p
           ref={subRef}
-          className="font-cairo text-slate-500 text-sm md:text-base leading-loose mt-10 max-w-md opacity-0"
+          className="font-cairo text-slate-500 text-sm md:text-base leading-loose mt-10 max-w-md"
         >
           من أعماق البحر إلى مائدتك، نقدم أجود المأكولات البحرية الطازجة
           المحضّرة بحرفية عالية منذ عام 1979.

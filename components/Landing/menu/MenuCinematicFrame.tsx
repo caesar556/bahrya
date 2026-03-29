@@ -10,7 +10,7 @@ export default function MenuCinematicFrame({
   return (
     <section
       ref={frameRef}
-      className="relative overflow-hidden opacity-0 bg-black"
+      className="relative overflow-hidden bg-black"
       style={{
         height: "clamp(480px,82vh,920px)",
         width: "100vw",
