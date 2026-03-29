@@ -1,79 +1,69 @@
 import { BranchesAnimationProps } from "@/types/branches";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap-plugins";
+import { withAnimationContext } from "@/utils/animationContext";
+import { isReducedMotion, isMobile } from "@/utils/motion";
 
-export const branchesAnimation = ({
-  sectionRef,
-  headerRef,
-  titleRef,
-  statsContainerRef,
-}: BranchesAnimationProps) => {
+export const branchesAnimation = (props: BranchesAnimationProps) => {
+  const { sectionRef, headerRef, titleRef, statsContainerRef } = props;
+
   if (!sectionRef.current || !titleRef.current) return;
+  if (isReducedMotion) return;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  return withAnimationContext(sectionRef, () => {
+    let splitTitle: SplitText | null = null;
 
-  if (prefersReducedMotion) {
-    return;
-  }
+    ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: "top 75%",
+      once: true,
+      onEnter: () => {
+        splitTitle = new SplitText(titleRef.current!, {
+          type: "words",
+        });
 
-  const ctx = gsap.context(() => {
-    const splitTitle = new SplitText(titleRef.current!, {
-      type: "words",
-    });
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.inOut" },
+        });
 
-    const tl = gsap.timeline({
-      defaults: { ease: "power2.out", force3D: true },
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 70%",
-        once: true,
+        const container = statsContainerRef?.current ?? sectionRef.current;
+        const stats = container
+          ? gsap.utils.toArray<HTMLDivElement>(
+              container.querySelectorAll(".stats-card"),
+            )
+          : [];
+
+        tl.from(headerRef.current, {
+          x: 40,
+          opacity: 0,
+          duration: 0.6,
+        })
+
+          .from(
+            splitTitle.words,
+            {
+              yPercent: 80,
+              opacity: 0,
+              stagger: isMobile ? 0.04 : 0.06,
+              duration: 1,
+            },
+            "-=0.3",
+          )
+
+          .from(
+            stats,
+            {
+              x: 40,
+              opacity: 0,
+              stagger: 0.1,
+              duration: 0.9,
+            },
+            "+=0.2",
+          );
       },
     });
-
-    tl.from(headerRef.current, {
-      x: 40,
-      opacity: 0,
-      duration: 0.6,
-    }).from(
-      splitTitle.words,
-      {
-        y: 50,
-        opacity: 0,
-        stagger: 0.05,
-        duration: 0.7,
-      },
-      "-=0.3",
-    );
-
-    const container = statsContainerRef?.current ?? sectionRef.current;
-
-    if (!container) return;
-
-    const stats = gsap.utils.toArray<HTMLDivElement>(
-      container.querySelectorAll(".stats-card"),
-    );
-
-    if (stats.length) {
-      gsap.from(stats, {
-        x: 50,
-        opacity: 0,
-        stagger: 0.1,
-        duration: 0.6,
-        ease: "power2.out",
-        force3D: true,
-        scrollTrigger: {
-          trigger: container,
-          start: "top 85%",
-          once: true,
-        },
-      });
-    }
 
     return () => {
-      splitTitle.revert();
+      splitTitle?.revert();
     };
-  }, sectionRef);
-
-  return () => ctx.revert();
+  });
 };
