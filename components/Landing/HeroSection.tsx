@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { ChevronDown, Waves } from "lucide-react";
 import HeroCta from "../Cta/HeroCta";
@@ -57,18 +56,19 @@ export default function HeroSection() {
         className="absolute inset-0 z-0 overflow-hidden"
         style={{ willChange: "transform" }}
       >
-        <Image
-          src="/hero-bg.jpg"
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover"
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover"
           style={{
             filter: "brightness(0.55) contrast(1.1) saturate(1.1)",
           }}
-        />
+        >
+          <source src="/hero_video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
       </div>
 
       <div

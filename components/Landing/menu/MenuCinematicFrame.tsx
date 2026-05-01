@@ -18,7 +18,7 @@ export default function MenuCinematicFrame({
       }}
     >
       <Image
-        src="/about-bg.jpg"
+        src="/menu.jpg"
         alt="مأكولات بحرية"
         fill
         className="object-cover object-center"

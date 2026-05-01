@@ -69,19 +69,19 @@ export const featuredSeafood = [
 
 export const slides = [
   {
-    image: "/gallery1.jpg",
+    image: "/slider1.jpg",
     subtitle: "مطعم البحر الطازج",
     title: "أفضل المأكولات البحرية",
     desc: "استمتع بأشهى أطباق الأسماك والجمبري الطازج المحضر يومياً بأفضل المكونات.",
   },
   {
-    image: "/hero-bg.jpg",
+    image: "/slider2.jpg",
     subtitle: "طعم لا يُقاوم",
     title: "أسماك طازجة يومياً",
     desc: "نقدم لك تشكيلة متنوعة من الأسماك الطازجة والمشويات البحرية بأعلى جودة.",
   },
   {
-    image: "/about-bg.jpg",
+    image: "/slider3.jpg",
     subtitle: "نكهة البحر",
     title: "جمبري وكابوريا",
     desc: "تجربة بحرية مميزة مع أطباق الجمبري والكابوريا المطهية على أصولها.",
