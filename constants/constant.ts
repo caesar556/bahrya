@@ -95,14 +95,9 @@ export const company = {
 };
 
 export const cities = [
-  "الرياض",
+  "بريدة القصيم",
+  "الخالدية المدينة المنورة",
   "جدة",
-  "المدينة المنورة",
-  "مكة المكرمة",
-  "الدمام",
-  "الخبر",
-  "الطائف",
-  "تبوك",
 ];
 
 export const contact = {
@@ -158,7 +153,6 @@ export const menuPillars = [
 
 export const menuScrollWords = [
   "هامور",
-  "لوبستر",
   "جمبري",
   "سلمون",
   "كابوريا",
